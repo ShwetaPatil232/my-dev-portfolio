@@ -631,10 +631,10 @@ export default function PortfolioPage() {
         )}
       </header>
 
-      <main className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-14 xl:px-20 pt-8 md:pt-12 pb-16 sm:pb-24 space-y-16 md:space-y-24 lg:space-y-32 relative z-10">
+      <main className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-14 xl:px-20 pt-6 md:pt-8 lg:pt-12 pb-16 sm:pb-24 space-y-16 md:space-y-24 lg:space-y-32 relative z-10">
         {/* 01. HERO SECTION */}
-        <section id="about" className="min-h-0 md:min-h-[calc(100vh-8rem)] flex items-center">
-          <div className="w-full grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-6 lg:gap-12 xl:gap-16 items-center">
+        <section id="about" className="min-h-0 lg:min-h-[min(calc(100vh-8rem),860px)] flex items-start lg:items-center">
+          <div className="w-full grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-6 lg:gap-12 xl:gap-16 items-center md:items-start lg:items-center">
             <div className="md:col-span-7 min-w-0 space-y-5 lg:space-y-7">
               <div className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-violet-500/10 border border-violet-400/25 text-violet-300 text-[11px] sm:text-xs font-mono">
                 <span className="w-2 h-2 rounded-full bg-violet-400 animate-pulse shrink-0" />
@@ -659,7 +659,7 @@ export default function PortfolioPage() {
                   <Sparkles size={14} className="text-violet-400 shrink-0" />
                   Explore My Expertise :
                 </p>
-                <div className="grid grid-cols-2 sm:inline-flex sm:flex-wrap gap-2 p-1.5 sm:p-2 w-full sm:w-auto rounded-2xl bg-white/[0.03] border border-white/10 backdrop-blur-md">
+                <div className="grid grid-cols-2 sm:inline-flex sm:flex-wrap min-[900px]:flex-nowrap gap-1.5 lg:gap-2 p-1.5 lg:p-2 w-full sm:w-auto rounded-2xl bg-white/[0.03] border border-white/10 backdrop-blur-md">
                   {(Object.keys(ROLE_CONFIGS) as RoleKey[]).map((key) => (
                     <button
                       type="button"
@@ -668,7 +668,7 @@ export default function PortfolioPage() {
                         setSelectedRole(key);
                         setShowcaseTab("projects");
                       }}
-                      className={`px-3 sm:px-5 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-mono text-center whitespace-nowrap transition-all duration-300 cursor-pointer ${
+                      className={`px-2.5 lg:px-4 xl:px-5 py-2 lg:py-2.5 rounded-xl text-[11px] sm:text-xs lg:text-sm font-mono text-center whitespace-nowrap transition-all duration-300 cursor-pointer ${
                         selectedRole === key
                           ? "bg-gradient-to-r from-violet-600 to-indigo-600 text-white shadow-[0_0_24px_rgba(124,58,237,0.45)]"
                           : "text-slate-300 hover:text-white hover:bg-white/5"
@@ -680,39 +680,39 @@ export default function PortfolioPage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2.5 sm:gap-4 pt-1">
+              <div className="grid grid-cols-2 sm:flex sm:flex-wrap min-[900px]:flex-nowrap gap-2 lg:gap-3 xl:gap-4 pt-1">
                 <button
                   type="button"
                   onClick={handleDownloadResume}
                   disabled={isDownloading}
-                  className="inline-flex items-center justify-center gap-2 px-4 sm:px-7 py-3 sm:py-3.5 rounded-xl bg-gradient-to-r from-indigo-500 via-violet-500 to-purple-500 hover:from-indigo-400 hover:via-violet-400 hover:to-purple-400 text-white font-semibold text-xs sm:text-sm shadow-[0_0_30px_rgba(139,92,246,0.4)] transition-all duration-300 hover:-translate-y-0.5 cursor-pointer disabled:opacity-75 disabled:hover:translate-y-0 whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-1.5 lg:gap-2 px-3 lg:px-5 xl:px-7 py-2.5 lg:py-3 xl:py-3.5 rounded-xl bg-gradient-to-r from-indigo-500 via-violet-500 to-purple-500 hover:from-indigo-400 hover:via-violet-400 hover:to-purple-400 text-white font-semibold text-xs lg:text-sm shadow-[0_0_30px_rgba(139,92,246,0.4)] transition-all duration-300 hover:-translate-y-0.5 cursor-pointer disabled:opacity-75 disabled:hover:translate-y-0 whitespace-nowrap"
                 >
-                  {isDownloading ? <Loader2 size={16} className="animate-spin shrink-0" /> : <FileText size={16} className="shrink-0" />}
+                  {isDownloading ? <Loader2 size={15} className="animate-spin shrink-0" /> : <FileText size={15} className="shrink-0" />}
                   {isDownloading ? "Preparing..." : "Download CV"}
                 </button>
                 <a
                   href={PORTFOLIO_DATA.socials.github}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-3 sm:py-3.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/15 text-xs sm:text-sm font-medium transition backdrop-blur-md"
+                  className="inline-flex items-center justify-center gap-1.5 lg:gap-2 px-3 lg:px-5 xl:px-6 py-2.5 lg:py-3 xl:py-3.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/15 text-xs lg:text-sm font-medium transition backdrop-blur-md whitespace-nowrap"
                 >
-                  <GithubIcon size={16} className="text-violet-300 shrink-0" /> GitHub
+                  <GithubIcon size={15} className="text-violet-300 shrink-0" /> GitHub
                 </a>
                 <a
                   href={PORTFOLIO_DATA.socials.linkedin}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-3 sm:py-3.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/15 text-xs sm:text-sm font-medium transition backdrop-blur-md"
+                  className="inline-flex items-center justify-center gap-1.5 lg:gap-2 px-3 lg:px-5 xl:px-6 py-2.5 lg:py-3 xl:py-3.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/15 text-xs lg:text-sm font-medium transition backdrop-blur-md whitespace-nowrap"
                 >
-                  <LinkedinIcon size={16} className="text-violet-300 shrink-0" /> LinkedIn
+                  <LinkedinIcon size={15} className="text-violet-300 shrink-0" /> LinkedIn
                 </a>
                 <a
                   href={PORTFOLIO_DATA.socials.leetcode}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-3 sm:py-3.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/15 text-xs sm:text-sm font-medium transition backdrop-blur-md"
+                  className="inline-flex items-center justify-center gap-1.5 lg:gap-2 px-3 lg:px-5 xl:px-6 py-2.5 lg:py-3 xl:py-3.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/15 text-xs lg:text-sm font-medium transition backdrop-blur-md whitespace-nowrap"
                 >
-                  <Code2 size={16} className="text-violet-300 shrink-0" /> LeetCode
+                  <Code2 size={15} className="text-violet-300 shrink-0" /> LeetCode
                 </a>
               </div>
 
