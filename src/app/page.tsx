@@ -305,8 +305,9 @@ const PORTFOLIO_DATA = {
   experience: [
     {
       company: "FlexTrade Systems Inc.",
-      role: "Software Engineer",
+      role: "Software Development Engineer in Test (SDET)",
       period: "June 2023 – Present · Pune, Maharashtra",
+      promotionNote: "Promoted from Associate SDET (Mar 2026)",
       bullets: [
         "Designed and developed a scalable performance benchmarking platform using Python, Shell, and Streamlit, enabling latency analysis across millions of trading workflows.",
         "Engineered benchmarking solutions supporting 200+ trader applications, enabling large-scale performance analysis, bottleneck detection, and system optimization.",
