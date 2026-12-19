@@ -77,7 +77,6 @@ function LinkedinIcon({
   );
 }
 
-
 /* Interactive Constellation Particle Network Canvas */
 function ConstellationCanvas() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -192,32 +191,188 @@ function ConstellationCanvas() {
 function StarfieldBackground() {
   // Fixed coordinates so stars never flicker on React re-renders
   const stars = [
-    { top: "6%", left: "12%", size: "w-0.5 h-0.5", opacity: "opacity-60", delay: "0s" },
-    { top: "14%", left: "28%", size: "w-1 h-1", opacity: "opacity-80", delay: "1.2s" },
-    { top: "9%", left: "48%", size: "w-0.5 h-0.5", opacity: "opacity-50", delay: "0.5s" },
-    { top: "18%", left: "72%", size: "w-1 h-1", opacity: "opacity-75", delay: "2.1s" },
-    { top: "7%", left: "88%", size: "w-0.5 h-0.5", opacity: "opacity-60", delay: "1.5s" },
-    { top: "24%", left: "8%", size: "w-1 h-1", opacity: "opacity-70", delay: "0.8s" },
-    { top: "29%", left: "35%", size: "w-0.5 h-0.5", opacity: "opacity-45", delay: "2.6s" },
-    { top: "22%", left: "61%", size: "w-0.5 h-0.5", opacity: "opacity-65", delay: "1.1s" },
-    { top: "31%", left: "84%", size: "w-1 h-1", opacity: "opacity-80", delay: "0.3s" },
-    { top: "41%", left: "16%", size: "w-0.5 h-0.5", opacity: "opacity-55", delay: "1.9s" },
-    { top: "38%", left: "52%", size: "w-1 h-1", opacity: "opacity-70", delay: "2.4s" },
-    { top: "46%", left: "77%", size: "w-0.5 h-0.5", opacity: "opacity-60", delay: "0.7s" },
-    { top: "44%", left: "94%", size: "w-1 h-1", opacity: "opacity-75", delay: "1.4s" },
-    { top: "55%", left: "9%", size: "w-1 h-1", opacity: "opacity-65", delay: "2.8s" },
-    { top: "59%", left: "31%", size: "w-0.5 h-0.5", opacity: "opacity-50", delay: "1.0s" },
-    { top: "53%", left: "66%", size: "w-1 h-1", opacity: "opacity-85", delay: "0.2s" },
-    { top: "64%", left: "89%", size: "w-0.5 h-0.5", opacity: "opacity-55", delay: "2.2s" },
-    { top: "71%", left: "21%", size: "w-0.5 h-0.5", opacity: "opacity-70", delay: "1.6s" },
-    { top: "75%", left: "46%", size: "w-1 h-1", opacity: "opacity-60", delay: "0.9s" },
-    { top: "69%", left: "74%", size: "w-0.5 h-0.5", opacity: "opacity-75", delay: "2.5s" },
-    { top: "82%", left: "11%", size: "w-1 h-1", opacity: "opacity-65", delay: "0.4s" },
-    { top: "86%", left: "39%", size: "w-0.5 h-0.5", opacity: "opacity-55", delay: "1.8s" },
-    { top: "81%", left: "63%", size: "w-1 h-1", opacity: "opacity-80", delay: "2.9s" },
-    { top: "89%", left: "85%", size: "w-0.5 h-0.5", opacity: "opacity-65", delay: "1.3s" },
-    { top: "94%", left: "27%", size: "w-1 h-1", opacity: "opacity-70", delay: "0.6s" },
-    { top: "92%", left: "55%", size: "w-0.5 h-0.5", opacity: "opacity-50", delay: "2.0s" },
+    {
+      top: "6%",
+      left: "12%",
+      size: "w-0.5 h-0.5",
+      opacity: "opacity-60",
+      delay: "0s",
+    },
+    {
+      top: "14%",
+      left: "28%",
+      size: "w-1 h-1",
+      opacity: "opacity-80",
+      delay: "1.2s",
+    },
+    {
+      top: "9%",
+      left: "48%",
+      size: "w-0.5 h-0.5",
+      opacity: "opacity-50",
+      delay: "0.5s",
+    },
+    {
+      top: "18%",
+      left: "72%",
+      size: "w-1 h-1",
+      opacity: "opacity-75",
+      delay: "2.1s",
+    },
+    {
+      top: "7%",
+      left: "88%",
+      size: "w-0.5 h-0.5",
+      opacity: "opacity-60",
+      delay: "1.5s",
+    },
+    {
+      top: "24%",
+      left: "8%",
+      size: "w-1 h-1",
+      opacity: "opacity-70",
+      delay: "0.8s",
+    },
+    {
+      top: "29%",
+      left: "35%",
+      size: "w-0.5 h-0.5",
+      opacity: "opacity-45",
+      delay: "2.6s",
+    },
+    {
+      top: "22%",
+      left: "61%",
+      size: "w-0.5 h-0.5",
+      opacity: "opacity-65",
+      delay: "1.1s",
+    },
+    {
+      top: "31%",
+      left: "84%",
+      size: "w-1 h-1",
+      opacity: "opacity-80",
+      delay: "0.3s",
+    },
+    {
+      top: "41%",
+      left: "16%",
+      size: "w-0.5 h-0.5",
+      opacity: "opacity-55",
+      delay: "1.9s",
+    },
+    {
+      top: "38%",
+      left: "52%",
+      size: "w-1 h-1",
+      opacity: "opacity-70",
+      delay: "2.4s",
+    },
+    {
+      top: "46%",
+      left: "77%",
+      size: "w-0.5 h-0.5",
+      opacity: "opacity-60",
+      delay: "0.7s",
+    },
+    {
+      top: "44%",
+      left: "94%",
+      size: "w-1 h-1",
+      opacity: "opacity-75",
+      delay: "1.4s",
+    },
+    {
+      top: "55%",
+      left: "9%",
+      size: "w-1 h-1",
+      opacity: "opacity-65",
+      delay: "2.8s",
+    },
+    {
+      top: "59%",
+      left: "31%",
+      size: "w-0.5 h-0.5",
+      opacity: "opacity-50",
+      delay: "1.0s",
+    },
+    {
+      top: "53%",
+      left: "66%",
+      size: "w-1 h-1",
+      opacity: "opacity-85",
+      delay: "0.2s",
+    },
+    {
+      top: "64%",
+      left: "89%",
+      size: "w-0.5 h-0.5",
+      opacity: "opacity-55",
+      delay: "2.2s",
+    },
+    {
+      top: "71%",
+      left: "21%",
+      size: "w-0.5 h-0.5",
+      opacity: "opacity-70",
+      delay: "1.6s",
+    },
+    {
+      top: "75%",
+      left: "46%",
+      size: "w-1 h-1",
+      opacity: "opacity-60",
+      delay: "0.9s",
+    },
+    {
+      top: "69%",
+      left: "74%",
+      size: "w-0.5 h-0.5",
+      opacity: "opacity-75",
+      delay: "2.5s",
+    },
+    {
+      top: "82%",
+      left: "11%",
+      size: "w-1 h-1",
+      opacity: "opacity-65",
+      delay: "0.4s",
+    },
+    {
+      top: "86%",
+      left: "39%",
+      size: "w-0.5 h-0.5",
+      opacity: "opacity-55",
+      delay: "1.8s",
+    },
+    {
+      top: "81%",
+      left: "63%",
+      size: "w-1 h-1",
+      opacity: "opacity-80",
+      delay: "2.9s",
+    },
+    {
+      top: "89%",
+      left: "85%",
+      size: "w-0.5 h-0.5",
+      opacity: "opacity-65",
+      delay: "1.3s",
+    },
+    {
+      top: "94%",
+      left: "27%",
+      size: "w-1 h-1",
+      opacity: "opacity-70",
+      delay: "0.6s",
+    },
+    {
+      top: "92%",
+      left: "55%",
+      size: "w-0.5 h-0.5",
+      opacity: "opacity-50",
+      delay: "2.0s",
+    },
   ];
 
   return (
@@ -237,20 +392,34 @@ function StarfieldBackground() {
       {/* Occasional Shooting Stars (staggered delays so they appear randomly) */}
       <span
         className="shooting-star"
-        style={{ top: "8%", left: "82%", animationDelay: "1s", animationDuration: "6s" }}
+        style={{
+          top: "8%",
+          left: "82%",
+          animationDelay: "1s",
+          animationDuration: "6s",
+        }}
       />
       <span
         className="shooting-star"
-        style={{ top: "22%", left: "95%", animationDelay: "4.5s", animationDuration: "7.5s" }}
+        style={{
+          top: "22%",
+          left: "95%",
+          animationDelay: "4.5s",
+          animationDuration: "7.5s",
+        }}
       />
       <span
         className="shooting-star"
-        style={{ top: "5%", left: "58%", animationDelay: "8s", animationDuration: "6.5s" }}
+        style={{
+          top: "5%",
+          left: "58%",
+          animationDelay: "8s",
+          animationDuration: "6.5s",
+        }}
       />
     </div>
   );
 }
-
 
 type RoleKey = "all" | "cpp" | "java" | "python";
 
@@ -273,12 +442,14 @@ const ROLE_CONFIGS: Record<
 > = {
   all: {
     label: "All Roles",
-    headline: "Software Engineer | C++ Systems, Java Backend & Python Development",
+    headline:
+      "Software Engineer | C++ Systems, Java Backend & Python Development",
     tagline:
       "Software Engineer with experience in Modern C++, Java, and Python development, specializing in low-latency systems, distributed architectures, and scalable backend platforms Experienced in trading and financial systems including EMS, OEMS, and FX platforms covering Spot, Swap, NDF, and Equities workflows. Strong foundation in Data Structures, Algorithms, Object-Oriented Design, System Design, and performance optimization.",
     badgeTag: "C++20 • JAVA • PYTHON",
     terminalLangs: "Modern C++ (11/14/17/20), Java, Python, SQL",
-    terminalFocus: "EMS/OEMS & FX Trading Systems, Spring Boot APIs & Low-Latency Tooling",
+    terminalFocus:
+      "EMS/OEMS & FX Trading Systems, Spring Boot APIs & Low-Latency Tooling",
     benchmarks: [
       {
         metric: "Low-Latency",
@@ -348,7 +519,8 @@ const ROLE_CONFIGS: Record<
       "Architecting modular Spring Boot REST APIs, QuickFIX/J trade simulators, and post-trade reconciliation engines backed by PostgreSQL and MySQL with transactional integrity and auditability.",
     badgeTag: "JAVA • SPRING BOOT • FIX",
     terminalLangs: "Java, Spring Boot, QuickFIX/J, PostgreSQL, MySQL",
-    terminalFocus: "Backend Microservices, FIX 4.2/4.4 Flows & Trade Reconciliation",
+    terminalFocus:
+      "Backend Microservices, FIX 4.2/4.4 Flows & Trade Reconciliation",
     benchmarks: [
       {
         metric: "FIX 4.2/4.4",
@@ -383,7 +555,8 @@ const ROLE_CONFIGS: Record<
       "Building high-throughput latency analytics suites, FastAPI services, and automated regression pipelines in Python and Shell to profile millions of trading flows across EMS/OEMS platforms.",
     badgeTag: "PYTHON • FASTAPI • LINUX",
     terminalLangs: "Python, FastAPI, Flask, Streamlit, Shell Scripting",
-    terminalFocus: "Telemetry Pipelines, REST Services & Automated Benchmarking",
+    terminalFocus:
+      "Telemetry Pipelines, REST Services & Automated Benchmarking",
     benchmarks: [
       {
         metric: "200+",
@@ -412,7 +585,6 @@ const ROLE_CONFIGS: Record<
     ],
   },
 };
-
 
 const PORTFOLIO_DATA = {
   name: "Shweta Patil",
@@ -445,13 +617,15 @@ const PORTFOLIO_DATA = {
   education: [
     {
       degree: "B.Tech in Computer Engineering",
-      institution: "Godavari Foundation’s Godavari College of Engineering, Jalgaon",
+      institution:
+        "Godavari Foundation’s Godavari College of Engineering, Jalgaon",
       period: "July 2019 – July 2022",
       score: "CGPA: 9.52 / 10",
     },
     {
       degree: "Diploma in Computer Engineering",
-      institution: "Smt. Sharadchandrika Suresh Patil Institute of Technology, Chopda",
+      institution:
+        "Smt. Sharadchandrika Suresh Patil Institute of Technology, Chopda",
       period: "June 2016 – June 2019",
       score: "85.25%",
     },
@@ -583,11 +757,25 @@ const PORTFOLIO_DATA = {
   techStack: [
     {
       group: "Languages",
-      items: ["C++ (11/14/17/20)", "Java", "Python", "C", "JavaScript", "HTML / CSS"],
+      items: [
+        "C++ (11/14/17/20)",
+        "Java",
+        "Python",
+        "C",
+        "JavaScript",
+        "HTML / CSS",
+      ],
     },
     {
       group: "Frameworks & Libraries",
-      items: ["Spring Boot", "ReactJS", "FastAPI", "Flask", "QuickFIX/J", "Streamlit"],
+      items: [
+        "Spring Boot",
+        "ReactJS",
+        "FastAPI",
+        "Flask",
+        "QuickFIX/J",
+        "Streamlit",
+      ],
     },
     {
       group: "Core Concepts",
@@ -651,16 +839,28 @@ export default function PortfolioPage() {
             &lt;shweta.dev /&gt;
           </a>
           <nav className="hidden md:flex items-center gap-10 text-sm font-mono">
-            <a href="#about" className="text-slate-300 hover:text-violet-300 transition">
+            <a
+              href="#about"
+              className="text-slate-300 hover:text-violet-300 transition"
+            >
               <span className="text-violet-400">01.</span> About
             </a>
-            <a href="#experience" className="text-slate-300 hover:text-violet-300 transition">
+            <a
+              href="#experience"
+              className="text-slate-300 hover:text-violet-300 transition"
+            >
               <span className="text-violet-400">02.</span> Experience
             </a>
-            <a href="#portfolio" className="text-slate-300 hover:text-violet-300 transition">
+            <a
+              href="#portfolio"
+              className="text-slate-300 hover:text-violet-300 transition"
+            >
               <span className="text-violet-400">03.</span> Projects
             </a>
-            <a href="#contact" className="text-slate-300 hover:text-violet-300 transition">
+            <a
+              href="#contact"
+              className="text-slate-300 hover:text-violet-300 transition"
+            >
               <span className="text-violet-400">04.</span> Contact
             </a>
             <a
@@ -707,7 +907,7 @@ export default function PortfolioPage() {
               <div className="space-y-2.5">
                 <p className="text-xs font-mono uppercase tracking-[0.2em] text-slate-400 flex items-center gap-2">
                   <Sparkles size={14} className="text-violet-400" />
-                  Explore My Expertise : 
+                  Explore My Expertise :
                 </p>
                 <div className="inline-flex flex-wrap gap-2.5 p-2 rounded-2xl bg-white/[0.03] border border-white/10 backdrop-blur-md">
                   {(Object.keys(ROLE_CONFIGS) as RoleKey[]).map((key) => (
@@ -752,7 +952,8 @@ export default function PortfolioPage() {
                   rel="noreferrer"
                   className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/15 text-sm font-medium transition backdrop-blur-md"
                 >
-                  <LinkedinIcon size={17} className="text-violet-300" /> LinkedIn
+                  <LinkedinIcon size={17} className="text-violet-300" />{" "}
+                  LinkedIn
                 </a>
                 <a
                   href={PORTFOLIO_DATA.socials.leetcode}
@@ -773,7 +974,8 @@ export default function PortfolioPage() {
                     <span className="w-3 h-3 rounded-full bg-emerald-500/80" />
                   </div>
                   <span className="text-slate-400 flex items-center gap-1.5 text-xs">
-                    <Terminal size={14} className="text-violet-400" /> engineer_profile.sh
+                    <Terminal size={14} className="text-violet-400" />{" "}
+                    engineer_profile.sh
                   </span>
                 </div>
                 <div className="p-6 space-y-2.5 text-slate-300 leading-relaxed">
@@ -825,7 +1027,7 @@ export default function PortfolioPage() {
                           src="/profile.jpg"
                           alt={PORTFOLIO_DATA.name}
                           onError={() => setImgError(true)}
-                          className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500 ease-out"
+                          className="w-full h-full object-cover object-[35%_top] group-hover:scale-105 transition-transform duration-500 ease-out"
                         />
                       ) : (
                         <span className="text-4xl font-bold font-mono text-violet-300">
@@ -883,10 +1085,7 @@ export default function PortfolioPage() {
                     ))}
                   </div>
                 </div>
-
-
               </div>
-
             </div>
           </div>
         </section>
@@ -902,7 +1101,8 @@ export default function PortfolioPage() {
               Experience, Skills &amp; Education
             </h2>
             <p className="text-sm sm:text-base text-slate-400">
-              Production engineering experience in financial trading systems, core technical stack, and computer engineering background.
+              Production engineering experience in financial trading systems,
+              core technical stack, and computer engineering background.
             </p>
           </div>
 
@@ -971,15 +1171,36 @@ export default function PortfolioPage() {
                   {[
                     {
                       title: "C++ & Low-Latency Systems",
-                      items: ["Modern C++20", "STL", "Multithreading", "POSIX Sockets", "OpenSSL", "Linux / GDB"],
+                      items: [
+                        "Modern C++20",
+                        "STL",
+                        "Multithreading",
+                        "POSIX Sockets",
+                        "OpenSSL",
+                        "Linux / GDB",
+                      ],
                     },
                     {
                       title: "Java, Python & Backend",
-                      items: ["Java", "Spring Boot", "QuickFIX/J (FIX 4.4)", "Python", "FastAPI / Flask", "REST APIs"],
+                      items: [
+                        "Java",
+                        "Spring Boot",
+                        "QuickFIX/J (FIX 4.4)",
+                        "Python",
+                        "FastAPI / Flask",
+                        "REST APIs",
+                      ],
                     },
                     {
                       title: "Databases & DevOps",
-                      items: ["PostgreSQL", "MySQL", "MongoDB", "Docker", "Git / GitHub", "Streamlit / Shell"],
+                      items: [
+                        "PostgreSQL",
+                        "MySQL",
+                        "MongoDB",
+                        "Docker",
+                        "Git / GitHub",
+                        "Streamlit / Shell",
+                      ],
                     },
                   ].map((group, idx) => (
                     <div
@@ -1049,8 +1270,6 @@ export default function PortfolioPage() {
             </div>
           </div>
         </section>
-
-
 
         {/* 03. CENTERED PORTFOLIO SHOWCASE (RESTORED EARLIER CARD STYLING) */}
         <section id="portfolio" className="space-y-12">
@@ -1249,8 +1468,6 @@ export default function PortfolioPage() {
               ))}
             </div>
           )}
-
-          
         </section>
 
         {/* 04. SPLIT CONTACT SECTION */}
@@ -1264,7 +1481,9 @@ export default function PortfolioPage() {
                 Let’s build something
               </h2>
               <p className="text-slate-400 text-base leading-relaxed max-w-lg">
-                Open to C++, Java Backend, and Full-Stack Software Engineer roles. Reach out directly via email or send a quick message here.
+                Open to C++, Java Backend, and Full-Stack Software Engineer
+                roles. Reach out directly via email or send a quick message
+                here.
               </p>
 
               <div className="flex items-center gap-2.5 text-sm font-mono text-slate-400">
@@ -1336,7 +1555,8 @@ export default function PortfolioPage() {
                       Get in Touch
                     </h3>
                     <p className="text-sm text-slate-400 mt-1.5">
-                      Have an opportunity or project to discuss? Send a message below.
+                      Have an opportunity or project to discuss? Send a message
+                      below.
                     </p>
                   </div>
                   <Share2 size={22} className="text-violet-400/70" />
