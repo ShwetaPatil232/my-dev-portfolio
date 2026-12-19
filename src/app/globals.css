@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-@keyframes spinSlow {
+@keyframes spin-cw {
   from {
     transform: rotate(0deg);
   }
@@ -9,7 +9,7 @@
   }
 }
 
-@keyframes spinReverseSlow {
+@keyframes spin-ccw {
   from {
     transform: rotate(360deg);
   }
@@ -19,7 +19,8 @@
 }
 
 @keyframes floatSlow {
-  0%, 100% {
+  0%,
+  100% {
     transform: translateY(0px);
   }
   50% {
@@ -27,73 +28,16 @@
   }
 }
 
-@keyframes pulseGlow {
-  0%, 100% {
-    opacity: 0.45;
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 0.55;
     transform: scale(0.98);
   }
   50% {
-    opacity: 0.9;
+    opacity: 0.95;
     transform: scale(1.04);
   }
-}
-
-@keyframes radarSweep {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.animate-hud-cw {
-  animation: spinSlow 22s linear infinite;
-}
-
-.animate-hud-ccw {
-  animation: spinReverseSlow 15s linear infinite;
-}
-
-.animate-hud-fast {
-  animation: spinSlow 9s linear infinite;
-}
-
-.animate-float-slow {
-  animation: floatSlow 4.5s ease-in-out infinite;
-}
-
-.animate-float-delayed {
-  animation: floatSlow 5.2s ease-in-out 1.4s infinite;
-}
-
-.animate-pulse-glow {
-  animation: pulseGlow 4s ease-in-out infinite;
-}
-
-.animate-radar {
-  animation: radarSweep 6s linear infinite;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-@keyframes spin-cw {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-@keyframes spin-ccw {
-  from { transform: rotate(360deg); }
-  to { transform: rotate(0deg); }
-}
-@keyframes pulse-glow {
-  0%, 100% { opacity: 0.6; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.05); }
-}
-@keyframes float-delayed {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-6px); }
 }
 
 /* Shooting Star Animation */
@@ -113,21 +57,62 @@ html {
 
 /* Infinite Tech Marquee */
 @keyframes marquee-left {
-  0% { transform: translateX(0%); }
-  100% { transform: translateX(-50%); }
-}
-@keyframes marquee-right {
-  0% { transform: translateX(-50%); }
-  100% { transform: translateX(0%); }
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
 }
 
-.animate-hud-cw { animation: spin-cw 22s linear infinite; }
-.animate-hud-ccw { animation: spin-ccw 16s linear infinite; }
-.animate-radar { animation: spin-cw 8s linear infinite; }
-.animate-pulse-glow { animation: pulse-glow 4s ease-in-out infinite; }
-.animate-float-delayed { animation: float-delayed 3.5s ease-in-out infinite; }
-.animate-marquee-left { animation: marquee-left 28s linear infinite; }
-.animate-marquee-right { animation: marquee-right 28s linear infinite; }
+@keyframes marquee-right {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.animate-hud-cw {
+  animation: spin-cw 22s linear infinite;
+}
+
+.animate-hud-ccw {
+  animation: spin-ccw 16s linear infinite;
+}
+
+.animate-hud-fast {
+  animation: spin-cw 9s linear infinite;
+}
+
+.animate-radar {
+  animation: spin-cw 8s linear infinite;
+}
+
+.animate-float-slow {
+  animation: floatSlow 4.5s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: floatSlow 3.8s ease-in-out 1.2s infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 4s ease-in-out infinite;
+}
+
+.animate-marquee-left {
+  animation: marquee-left 28s linear infinite;
+}
+
+.animate-marquee-right {
+  animation: marquee-right 28s linear infinite;
+}
 
 .shooting-star {
   position: absolute;
@@ -138,4 +123,3 @@ html {
   filter: drop-shadow(0 0 6px #a78bfa);
   animation: shooting-star 4s linear infinite;
 }
-

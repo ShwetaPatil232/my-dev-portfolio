@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect } from "react";
 import {
   Code2,
   ExternalLink,
@@ -24,7 +24,78 @@ import {
   Briefcase,
   Star,
   GitFork,
+  Loader2,
+  AlertCircle,
+  Menu,
 } from "lucide-react";
+
+const RESUME_URL = "/Shweta_Patil_Resume.pdf";
+const RESUME_FILENAME = "Shweta_Patil_Resume.pdf";
+
+async function isValidPdfBlob(blob: Blob): Promise<boolean> {
+  if (blob.size < 100) return false;
+  const headerBuffer = await blob.slice(0, 5).arrayBuffer();
+  const headerText = new TextDecoder("ascii").decode(headerBuffer);
+  return headerText === "%PDF-";
+}
+
+async function downloadResumePdf(
+  url: string = RESUME_URL,
+  filename: string = RESUME_FILENAME,
+): Promise<{ ok: boolean; message: string }> {
+  try {
+    const response = await fetch(url, {
+      method: "GET",
+      cache: "no-store",
+      headers: { Accept: "application/pdf" },
+    });
+
+    if (!response.ok) {
+      return {
+        ok: false,
+        message: `Resume file not found (${response.status}). Make sure public/Shweta_Patil_Resume.pdf is pushed to GitHub.`,
+      };
+    }
+
+    const blob = await response.blob();
+    const valid = await isValidPdfBlob(blob);
+
+    if (!valid) {
+      return {
+        ok: false,
+        message:
+          "Server returned a non-PDF file. Check Vercel rewrites and confirm public/Shweta_Patil_Resume.pdf exists with exact case.",
+      };
+    }
+
+    const pdfBlob =
+      blob.type === "application/pdf"
+        ? blob
+        : new Blob([blob], { type: "application/pdf" });
+
+    const objectUrl = URL.createObjectURL(pdfBlob);
+    const link = document.createElement("a");
+    link.href = objectUrl;
+    link.download = filename;
+    link.rel = "noopener noreferrer";
+    link.style.display = "none";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1500);
+
+    return {
+      ok: true,
+      message: `${filename} downloaded successfully.`,
+    };
+  } catch {
+    return {
+      ok: false,
+      message: "Unable to download resume right now. Please try again.",
+    };
+  }
+}
 
 function GithubIcon({
   size = 16,
@@ -77,310 +148,41 @@ function LinkedinIcon({
   );
 }
 
-/* Interactive Constellation Particle Network Canvas */
-function ConstellationCanvas() {
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    let animationFrameId: number;
-    let width = (canvas.width = window.innerWidth);
-    let height = (canvas.height = window.innerHeight);
-
-    const mouse = { x: -1000, y: -1000 };
-
-    const handleResize = () => {
-      if (!canvas) return;
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-    };
-
-    const handleMouseMove = (e: MouseEvent) => {
-      mouse.x = e.clientX;
-      mouse.y = e.clientY;
-    };
-
-    const handleMouseLeave = () => {
-      mouse.x = -1000;
-      mouse.y = -1000;
-    };
-
-    window.addEventListener("resize", handleResize);
-    window.addEventListener("mousemove", handleMouseMove);
-    window.addEventListener("mouseleave", handleMouseLeave);
-
-    const nodeCount = Math.min(85, Math.floor((width * height) / 18000));
-    const nodes = Array.from({ length: nodeCount }, () => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.45,
-      vy: (Math.random() - 0.5) * 0.45,
-      radius: Math.random() * 1.6 + 1.1,
-    }));
-
-    const render = () => {
-      ctx.clearRect(0, 0, width, height);
-
-      for (let i = 0; i < nodes.length; i++) {
-        const n = nodes[i];
-        n.x += n.vx;
-        n.y += n.vy;
-
-        if (n.x < 0 || n.x > width) n.vx *= -1;
-        if (n.y < 0 || n.y > height) n.vy *= -1;
-
-        ctx.beginPath();
-        ctx.arc(n.x, n.y, n.radius, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(167, 139, 250, 0.65)";
-        ctx.fill();
-
-        for (let j = i + 1; j < nodes.length; j++) {
-          const m = nodes[j];
-          const dx = n.x - m.x;
-          const dy = n.y - m.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 145) {
-            ctx.beginPath();
-            ctx.moveTo(n.x, n.y);
-            ctx.lineTo(m.x, m.y);
-            ctx.strokeStyle = `rgba(139, 92, 246, ${(1 - dist / 145) * 0.25})`;
-            ctx.lineWidth = 0.85;
-            ctx.stroke();
-          }
-        }
-
-        const mdx = n.x - mouse.x;
-        const mdy = n.y - mouse.y;
-        const mDist = Math.sqrt(mdx * mdx + mdy * mdy);
-        if (mDist < 175) {
-          ctx.beginPath();
-          ctx.moveTo(n.x, n.y);
-          ctx.lineTo(mouse.x, mouse.y);
-          ctx.strokeStyle = `rgba(192, 132, 252, ${(1 - mDist / 175) * 0.42})`;
-          ctx.lineWidth = 1;
-          ctx.stroke();
-        }
-      }
-
-      animationFrameId = requestAnimationFrame(render);
-    };
-
-    render();
-
-    return () => {
-      cancelAnimationFrame(animationFrameId);
-      window.removeEventListener("resize", handleResize);
-      window.removeEventListener("mousemove", handleMouseMove);
-      window.removeEventListener("mouseleave", handleMouseLeave);
-    };
-  }, []);
-
-  return (
-    <canvas
-      ref={canvasRef}
-      className="pointer-events-none fixed inset-0 z-0 opacity-90"
-    />
-  );
-}
-
 /* Deep Night Sky with Twinkling Stars & Periodic Shooting Stars */
 function StarfieldBackground() {
-  // Fixed coordinates so stars never flicker on React re-renders
   const stars = [
-    {
-      top: "6%",
-      left: "12%",
-      size: "w-0.5 h-0.5",
-      opacity: "opacity-60",
-      delay: "0s",
-    },
-    {
-      top: "14%",
-      left: "28%",
-      size: "w-1 h-1",
-      opacity: "opacity-80",
-      delay: "1.2s",
-    },
-    {
-      top: "9%",
-      left: "48%",
-      size: "w-0.5 h-0.5",
-      opacity: "opacity-50",
-      delay: "0.5s",
-    },
-    {
-      top: "18%",
-      left: "72%",
-      size: "w-1 h-1",
-      opacity: "opacity-75",
-      delay: "2.1s",
-    },
-    {
-      top: "7%",
-      left: "88%",
-      size: "w-0.5 h-0.5",
-      opacity: "opacity-60",
-      delay: "1.5s",
-    },
-    {
-      top: "24%",
-      left: "8%",
-      size: "w-1 h-1",
-      opacity: "opacity-70",
-      delay: "0.8s",
-    },
-    {
-      top: "29%",
-      left: "35%",
-      size: "w-0.5 h-0.5",
-      opacity: "opacity-45",
-      delay: "2.6s",
-    },
-    {
-      top: "22%",
-      left: "61%",
-      size: "w-0.5 h-0.5",
-      opacity: "opacity-65",
-      delay: "1.1s",
-    },
-    {
-      top: "31%",
-      left: "84%",
-      size: "w-1 h-1",
-      opacity: "opacity-80",
-      delay: "0.3s",
-    },
-    {
-      top: "41%",
-      left: "16%",
-      size: "w-0.5 h-0.5",
-      opacity: "opacity-55",
-      delay: "1.9s",
-    },
-    {
-      top: "38%",
-      left: "52%",
-      size: "w-1 h-1",
-      opacity: "opacity-70",
-      delay: "2.4s",
-    },
-    {
-      top: "46%",
-      left: "77%",
-      size: "w-0.5 h-0.5",
-      opacity: "opacity-60",
-      delay: "0.7s",
-    },
-    {
-      top: "44%",
-      left: "94%",
-      size: "w-1 h-1",
-      opacity: "opacity-75",
-      delay: "1.4s",
-    },
-    {
-      top: "55%",
-      left: "9%",
-      size: "w-1 h-1",
-      opacity: "opacity-65",
-      delay: "2.8s",
-    },
-    {
-      top: "59%",
-      left: "31%",
-      size: "w-0.5 h-0.5",
-      opacity: "opacity-50",
-      delay: "1.0s",
-    },
-    {
-      top: "53%",
-      left: "66%",
-      size: "w-1 h-1",
-      opacity: "opacity-85",
-      delay: "0.2s",
-    },
-    {
-      top: "64%",
-      left: "89%",
-      size: "w-0.5 h-0.5",
-      opacity: "opacity-55",
-      delay: "2.2s",
-    },
-    {
-      top: "71%",
-      left: "21%",
-      size: "w-0.5 h-0.5",
-      opacity: "opacity-70",
-      delay: "1.6s",
-    },
-    {
-      top: "75%",
-      left: "46%",
-      size: "w-1 h-1",
-      opacity: "opacity-60",
-      delay: "0.9s",
-    },
-    {
-      top: "69%",
-      left: "74%",
-      size: "w-0.5 h-0.5",
-      opacity: "opacity-75",
-      delay: "2.5s",
-    },
-    {
-      top: "82%",
-      left: "11%",
-      size: "w-1 h-1",
-      opacity: "opacity-65",
-      delay: "0.4s",
-    },
-    {
-      top: "86%",
-      left: "39%",
-      size: "w-0.5 h-0.5",
-      opacity: "opacity-55",
-      delay: "1.8s",
-    },
-    {
-      top: "81%",
-      left: "63%",
-      size: "w-1 h-1",
-      opacity: "opacity-80",
-      delay: "2.9s",
-    },
-    {
-      top: "89%",
-      left: "85%",
-      size: "w-0.5 h-0.5",
-      opacity: "opacity-65",
-      delay: "1.3s",
-    },
-    {
-      top: "94%",
-      left: "27%",
-      size: "w-1 h-1",
-      opacity: "opacity-70",
-      delay: "0.6s",
-    },
-    {
-      top: "92%",
-      left: "55%",
-      size: "w-0.5 h-0.5",
-      opacity: "opacity-50",
-      delay: "2.0s",
-    },
+    { top: "6%", left: "12%", size: "w-0.5 h-0.5", opacity: "opacity-60", delay: "0s" },
+    { top: "14%", left: "28%", size: "w-1 h-1", opacity: "opacity-80", delay: "1.2s" },
+    { top: "9%", left: "48%", size: "w-0.5 h-0.5", opacity: "opacity-50", delay: "0.5s" },
+    { top: "18%", left: "72%", size: "w-1 h-1", opacity: "opacity-75", delay: "2.1s" },
+    { top: "7%", left: "88%", size: "w-0.5 h-0.5", opacity: "opacity-60", delay: "1.5s" },
+    { top: "24%", left: "8%", size: "w-1 h-1", opacity: "opacity-70", delay: "0.8s" },
+    { top: "29%", left: "35%", size: "w-0.5 h-0.5", opacity: "opacity-45", delay: "2.6s" },
+    { top: "22%", left: "61%", size: "w-0.5 h-0.5", opacity: "opacity-65", delay: "1.1s" },
+    { top: "31%", left: "84%", size: "w-1 h-1", opacity: "opacity-80", delay: "0.3s" },
+    { top: "41%", left: "16%", size: "w-0.5 h-0.5", opacity: "opacity-55", delay: "1.9s" },
+    { top: "38%", left: "52%", size: "w-1 h-1", opacity: "opacity-70", delay: "2.4s" },
+    { top: "46%", left: "77%", size: "w-0.5 h-0.5", opacity: "opacity-60", delay: "0.7s" },
+    { top: "44%", left: "94%", size: "w-1 h-1", opacity: "opacity-75", delay: "1.4s" },
+    { top: "55%", left: "9%", size: "w-1 h-1", opacity: "opacity-65", delay: "2.8s" },
+    { top: "59%", left: "31%", size: "w-0.5 h-0.5", opacity: "opacity-50", delay: "1.0s" },
+    { top: "53%", left: "66%", size: "w-1 h-1", opacity: "opacity-85", delay: "0.2s" },
+    { top: "64%", left: "89%", size: "w-0.5 h-0.5", opacity: "opacity-55", delay: "2.2s" },
+    { top: "71%", left: "21%", size: "w-0.5 h-0.5", opacity: "opacity-70", delay: "1.6s" },
+    { top: "75%", left: "46%", size: "w-1 h-1", opacity: "opacity-60", delay: "0.9s" },
+    { top: "69%", left: "74%", size: "w-0.5 h-0.5", opacity: "opacity-75", delay: "2.5s" },
+    { top: "82%", left: "11%", size: "w-1 h-1", opacity: "opacity-65", delay: "0.4s" },
+    { top: "86%", left: "39%", size: "w-0.5 h-0.5", opacity: "opacity-55", delay: "1.8s" },
+    { top: "81%", left: "63%", size: "w-1 h-1", opacity: "opacity-80", delay: "2.9s" },
+    { top: "89%", left: "85%", size: "w-0.5 h-0.5", opacity: "opacity-65", delay: "1.3s" },
+    { top: "94%", left: "27%", size: "w-1 h-1", opacity: "opacity-70", delay: "0.6s" },
+    { top: "92%", left: "55%", size: "w-0.5 h-0.5", opacity: "opacity-50", delay: "2.0s" },
   ];
 
   return (
     <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#05050a]">
-      {/* Subtle deep-space nebula glow */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_20%_15%,rgba(124,58,237,0.12),transparent_55%),radial-gradient(ellipse_at_80%_75%,rgba(79,70,229,0.10),transparent_55%)]" />
 
-      {/* Static + Soft Twinkling Stars */}
       {stars.map((star, idx) => (
         <span
           key={idx}
@@ -389,33 +191,17 @@ function StarfieldBackground() {
         />
       ))}
 
-      {/* Occasional Shooting Stars (staggered delays so they appear randomly) */}
       <span
         className="shooting-star"
-        style={{
-          top: "8%",
-          left: "82%",
-          animationDelay: "1s",
-          animationDuration: "6s",
-        }}
+        style={{ top: "8%", left: "82%", animationDelay: "1s", animationDuration: "6s" }}
       />
       <span
         className="shooting-star"
-        style={{
-          top: "22%",
-          left: "95%",
-          animationDelay: "4.5s",
-          animationDuration: "7.5s",
-        }}
+        style={{ top: "22%", left: "95%", animationDelay: "4.5s", animationDuration: "7.5s" }}
       />
       <span
         className="shooting-star"
-        style={{
-          top: "5%",
-          left: "58%",
-          animationDelay: "8s",
-          animationDuration: "6.5s",
-        }}
+        style={{ top: "5%", left: "58%", animationDelay: "8s", animationDuration: "6.5s" }}
       />
     </div>
   );
@@ -445,36 +231,16 @@ const ROLE_CONFIGS: Record<
     headline:
       "Software Engineer | C++ Systems, Java Backend & Python Development",
     tagline:
-      "Software Engineer with experience in Modern C++, Java, and Python development, specializing in low-latency systems, distributed architectures, and scalable backend platforms Experienced in trading and financial systems including EMS, OEMS, and FX platforms covering Spot, Swap, NDF, and Equities workflows. Strong foundation in Data Structures, Algorithms, Object-Oriented Design, System Design, and performance optimization.",
+      "Software Engineer with experience in Modern C++, Java, and Python development, specializing in low-latency systems, distributed architectures, and scalable backend platforms. Experienced in trading and financial systems including EMS, OEMS, and FX platforms covering Spot, Swap, NDF, and Equities workflows. Strong foundation in Data Structures, Algorithms, Object-Oriented Design, System Design, and performance optimization.",
     badgeTag: "C++20 • JAVA • PYTHON",
     terminalLangs: "Modern C++ (11/14/17/20), Java, Python, SQL",
     terminalFocus:
       "EMS/OEMS & FX Trading Systems, Spring Boot APIs & Low-Latency Tooling",
     benchmarks: [
-      {
-        metric: "Low-Latency",
-        label: "Concurrent Architecture",
-        sub: "Modern C++20, STL & POSIX Sockets",
-        barWidth: "94%",
-      },
-      {
-        metric: "FIX 4.4",
-        label: "EMS / OEMS & FX Workflows",
-        sub: "Order Matching, Routing & QuickFIX/J",
-        barWidth: "95%",
-      },
-      {
-        metric: "C++ / Java",
-        label: "Core Systems Stack",
-        sub: "Multithreading, STL & Spring Boot",
-        barWidth: "92%",
-      },
-      {
-        metric: "9.52",
-        label: "B.Tech CGPA (/10)",
-        sub: "Computer Engineering",
-        barWidth: "95%",
-      },
+      { metric: "Low-Latency", label: "Concurrent Architecture", sub: "Modern C++20, STL & POSIX Sockets", barWidth: "94%" },
+      { metric: "FIX 4.4", label: "EMS / OEMS & FX Workflows", sub: "Order Matching, Routing & QuickFIX/J", barWidth: "95%" },
+      { metric: "C++ / Java", label: "Core Systems Stack", sub: "Multithreading, STL & Spring Boot", barWidth: "92%" },
+      { metric: "9.52", label: "B.Tech CGPA (/10)", sub: "Computer Engineering", barWidth: "95%" },
     ],
   },
   cpp: {
@@ -486,30 +252,10 @@ const ROLE_CONFIGS: Record<
     terminalLangs: "Modern C++ (11/14/17/20), STL, POSIX Sockets, OpenSSL",
     terminalFocus: "Order Matching Engines, Rule Modules & Networked Systems",
     benchmarks: [
-      {
-        metric: "O(log N)",
-        label: "Price-Time Matching",
-        sub: "Priority Queue Order Book",
-        barWidth: "95%",
-      },
-      {
-        metric: "TLS / SSL",
-        label: "Encrypted File Server",
-        sub: "POSIX Sockets + OpenSSL",
-        barWidth: "90%",
-      },
-      {
-        metric: "Multi-Core",
-        label: "Concurrent Processing",
-        sub: "Thread Pools & Burst Throttling",
-        barWidth: "92%",
-      },
-      {
-        metric: "C++ Rules",
-        label: "Production Rule Engine",
-        sub: "EMS / OEMS Trading Scenarios",
-        barWidth: "89%",
-      },
+      { metric: "O(log N)", label: "Price-Time Matching", sub: "Priority Queue Order Book", barWidth: "95%" },
+      { metric: "TLS / SSL", label: "Encrypted File Server", sub: "POSIX Sockets + OpenSSL", barWidth: "90%" },
+      { metric: "Multi-Core", label: "Concurrent Processing", sub: "Thread Pools & Burst Throttling", barWidth: "92%" },
+      { metric: "C++ Rules", label: "Production Rule Engine", sub: "EMS / OEMS Trading Scenarios", barWidth: "89%" },
     ],
   },
   java: {
@@ -519,33 +265,12 @@ const ROLE_CONFIGS: Record<
       "Architecting modular Spring Boot REST APIs, QuickFIX/J trade simulators, and post-trade reconciliation engines backed by PostgreSQL and MySQL with transactional integrity and auditability.",
     badgeTag: "JAVA • SPRING BOOT • FIX",
     terminalLangs: "Java, Spring Boot, QuickFIX/J, PostgreSQL, MySQL",
-    terminalFocus:
-      "Backend Microservices, FIX 4.2/4.4 Flows & Trade Reconciliation",
+    terminalFocus: "Backend Microservices, FIX 4.2/4.4 Flows & Trade Reconciliation",
     benchmarks: [
-      {
-        metric: "FIX 4.2/4.4",
-        label: "Order Execution Flow",
-        sub: "NewOrderSingle → ExecReport",
-        barWidth: "94%",
-      },
-      {
-        metric: "ACID",
-        label: "Banking Ledger APIs",
-        sub: "Rollback & Audit Logging",
-        barWidth: "91%",
-      },
-      {
-        metric: "100%",
-        label: "Trade Reconciliation",
-        sub: "CSV & FIX Replay Matching",
-        barWidth: "96%",
-      },
-      {
-        metric: "Docker",
-        label: "Containerized Services",
-        sub: "Layered Architecture & OpenAPI",
-        barWidth: "88%",
-      },
+      { metric: "FIX 4.2/4.4", label: "Order Execution Flow", sub: "NewOrderSingle → ExecReport", barWidth: "94%" },
+      { metric: "ACID", label: "Banking Ledger APIs", sub: "Rollback & Audit Logging", barWidth: "91%" },
+      { metric: "100%", label: "Trade Reconciliation", sub: "CSV & FIX Replay Matching", barWidth: "96%" },
+      { metric: "Docker", label: "Containerized Services", sub: "Layered Architecture & OpenAPI", barWidth: "88%" },
     ],
   },
   python: {
@@ -555,33 +280,12 @@ const ROLE_CONFIGS: Record<
       "Building high-throughput latency analytics suites, FastAPI services, and automated regression pipelines in Python and Shell to profile millions of trading flows across EMS/OEMS platforms.",
     badgeTag: "PYTHON • FASTAPI • LINUX",
     terminalLangs: "Python, FastAPI, Flask, Streamlit, Shell Scripting",
-    terminalFocus:
-      "Telemetry Pipelines, REST Services & Automated Benchmarking",
+    terminalFocus: "Telemetry Pipelines, REST Services & Automated Benchmarking",
     benchmarks: [
-      {
-        metric: "200+",
-        label: "Trader Apps Profiled",
-        sub: "Multi-Trader Latency Suite",
-        barWidth: "94%",
-      },
-      {
-        metric: "50%",
-        label: "Faster Release Cycles",
-        sub: "Automated Sanity & Regression",
-        barWidth: "90%",
-      },
-      {
-        metric: "FastAPI",
-        label: "Async Backend APIs",
-        sub: "Python, SQL & REST Services",
-        barWidth: "89%",
-      },
-      {
-        metric: "Shell + Py",
-        label: "Linux Automation",
-        sub: "Log Parsing & Telemetry",
-        barWidth: "91%",
-      },
+      { metric: "200+", label: "Trader Apps Profiled", sub: "Multi-Trader Latency Suite", barWidth: "94%" },
+      { metric: "50%", label: "Faster Release Cycles", sub: "Automated Sanity & Regression", barWidth: "90%" },
+      { metric: "FastAPI", label: "Async Backend APIs", sub: "Python, SQL & REST Services", barWidth: "89%" },
+      { metric: "Shell + Py", label: "Linux Automation", sub: "Log Parsing & Telemetry", barWidth: "91%" },
     ],
   },
 };
@@ -595,7 +299,8 @@ const PORTFOLIO_DATA = {
     github: "https://github.com/ShwetaPatil232",
     linkedin: "https://linkedin.com/in/shweta-patil232",
     leetcode: "https://leetcode.com/u/Srp232/",
-    resume: "/resume.pdf",
+    resume: RESUME_URL,
+    resumeFilename: RESUME_FILENAME,
   },
   experience: [
     {
@@ -617,15 +322,13 @@ const PORTFOLIO_DATA = {
   education: [
     {
       degree: "B.Tech in Computer Engineering",
-      institution:
-        "Godavari Foundation’s Godavari College of Engineering, Jalgaon",
+      institution: "Godavari Foundation’s Godavari College of Engineering, Jalgaon",
       period: "July 2019 – July 2022",
       score: "CGPA: 9.52 / 10",
     },
     {
       degree: "Diploma in Computer Engineering",
-      institution:
-        "Smt. Sharadchandrika Suresh Patil Institute of Technology, Chopda",
+      institution: "Smt. Sharadchandrika Suresh Patil Institute of Technology, Chopda",
       period: "June 2016 – June 2019",
       score: "85.25%",
     },
@@ -698,7 +401,7 @@ const PORTFOLIO_DATA = {
     },
     {
       title: "Multi-Trader Latency Analytics Suite",
-      category: "fullstack",
+      category: "python",
       stars: 28,
       forks: 8,
       summary:
@@ -757,25 +460,11 @@ const PORTFOLIO_DATA = {
   techStack: [
     {
       group: "Languages",
-      items: [
-        "C++ (11/14/17/20)",
-        "Java",
-        "Python",
-        "C",
-        "JavaScript",
-        "HTML / CSS",
-      ],
+      items: ["C++ (11/14/17/20)", "Java", "Python", "C", "JavaScript", "HTML / CSS"],
     },
     {
       group: "Frameworks & Libraries",
-      items: [
-        "Spring Boot",
-        "ReactJS",
-        "FastAPI",
-        "Flask",
-        "QuickFIX/J",
-        "Streamlit",
-      ],
+      items: ["Spring Boot", "ReactJS", "FastAPI", "Flask", "QuickFIX/J", "Streamlit"],
     },
     {
       group: "Core Concepts",
@@ -791,19 +480,15 @@ const PORTFOLIO_DATA = {
     },
     {
       group: "Databases & Tools",
-      items: [
-        "MySQL",
-        "PostgreSQL",
-        "MongoDB",
-        "SQLite",
-        "Docker",
-        "Git / GitHub",
-        "Swagger",
-        "Postman",
-      ],
+      items: ["MySQL", "PostgreSQL", "MongoDB", "SQLite", "Docker", "Git / GitHub", "Swagger", "Postman"],
     },
   ],
 };
+
+type ToastState = {
+  type: "success" | "error";
+  message: string;
+} | null;
 
 export default function PortfolioPage() {
   const [selectedRole, setSelectedRole] = useState<RoleKey>("all");
@@ -814,6 +499,55 @@ export default function PortfolioPage() {
     (typeof PORTFOLIO_DATA.projects)[0] | null
   >(null);
   const [imgError, setImgError] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isDownloading, setIsDownloading] = useState(false);
+  const [toast, setToast] = useState<ToastState>(null);
+  const [contactForm, setContactForm] = useState({
+    name: "",
+    email: "",
+    message: "",
+  });
+
+  useEffect(() => {
+    if (!toast) return;
+    const timer = window.setTimeout(() => setToast(null), 5000);
+    return () => window.clearTimeout(timer);
+  }, [toast]);
+
+  const handleDownloadResume = async () => {
+    if (isDownloading) return;
+    setIsDownloading(true);
+    const result = await downloadResumePdf(
+      PORTFOLIO_DATA.socials.resume,
+      PORTFOLIO_DATA.socials.resumeFilename,
+    );
+    setIsDownloading(false);
+    setToast({
+      type: result.ok ? "success" : "error",
+      message: result.message,
+    });
+    setMobileMenuOpen(false);
+  };
+
+  const handleContactSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const subject = encodeURIComponent(
+      `Portfolio Inquiry from ${contactForm.name}`,
+    );
+    const body = encodeURIComponent(
+      `Name: ${contactForm.name}\nEmail: ${contactForm.email}\n\n${contactForm.message}`,
+    );
+    const mailtoLink = document.createElement("a");
+    mailtoLink.href = `mailto:${PORTFOLIO_DATA.email}?subject=${subject}&body=${body}`;
+    document.body.appendChild(mailtoLink);
+    mailtoLink.click();
+    document.body.removeChild(mailtoLink);
+    setToast({
+      type: "success",
+      message: "Opening your email client with your message ready to send.",
+    });
+    setContactForm({ name: "", email: "", message: "" });
+  };
 
   const currentRole = ROLE_CONFIGS[selectedRole];
   const filteredProjects =
@@ -823,10 +557,7 @@ export default function PortfolioPage() {
 
   return (
     <div className="min-h-screen bg-[#07070e] text-slate-200 selection:bg-violet-500/30 selection:text-violet-100 font-sans relative overflow-x-hidden">
-      {/* Live Constellation Particle Background */}
       <StarfieldBackground />
-
-      {/* Subtle Ambient Purple Glow */}
       <div className="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(ellipse_at_15%_10%,rgba(139,92,246,0.14),transparent_50%),radial-gradient(ellipse_at_85%_30%,rgba(168,85,247,0.1),transparent_50%)]" />
 
       {/* Full-Width Glass Header */}
@@ -838,58 +569,78 @@ export default function PortfolioPage() {
           >
             &lt;shweta.dev /&gt;
           </a>
+
           <nav className="hidden md:flex items-center gap-10 text-sm font-mono">
-            <a
-              href="#about"
-              className="text-slate-300 hover:text-violet-300 transition"
-            >
+            <a href="#about" className="text-slate-300 hover:text-violet-300 transition">
               <span className="text-violet-400">01.</span> About
             </a>
-            <a
-              href="#experience"
-              className="text-slate-300 hover:text-violet-300 transition"
-            >
+            <a href="#experience" className="text-slate-300 hover:text-violet-300 transition">
               <span className="text-violet-400">02.</span> Experience
             </a>
-            <a
-              href="#portfolio"
-              className="text-slate-300 hover:text-violet-300 transition"
-            >
+            <a href="#portfolio" className="text-slate-300 hover:text-violet-300 transition">
               <span className="text-violet-400">03.</span> Projects
             </a>
-            <a
-              href="#contact"
-              className="text-slate-300 hover:text-violet-300 transition"
-            >
+            <a href="#contact" className="text-slate-300 hover:text-violet-300 transition">
               <span className="text-violet-400">04.</span> Contact
             </a>
-            <a
-              href={PORTFOLIO_DATA.socials.resume}
-              download="Shweta_Patil_Resume.pdf"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-violet-400/50 bg-violet-500/15 text-violet-200 hover:bg-violet-500/25 hover:border-violet-300 transition"
+            <button
+              type="button"
+              onClick={handleDownloadResume}
+              disabled={isDownloading}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-violet-400/50 bg-violet-500/15 text-violet-200 hover:bg-violet-500/25 hover:border-violet-300 transition cursor-pointer disabled:opacity-70"
             >
-              <Download size={14} /> Download CV
-            </a>
+              {isDownloading ? <Loader2 size={14} className="animate-spin" /> : <Download size={14} />}
+              {isDownloading ? "Downloading..." : "Download CV"}
+            </button>
           </nav>
+
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            aria-label="Toggle navigation menu"
+            className="md:hidden p-2 rounded-xl border border-white/10 bg-white/[0.04] text-slate-200 hover:text-violet-300 cursor-pointer"
+          >
+            {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
         </div>
+
+        {mobileMenuOpen && (
+          <div className="md:hidden border-t border-white/[0.06] bg-[#0b0a16]/95 backdrop-blur-xl px-6 py-5 space-y-4 font-mono text-sm">
+            <a href="#about" onClick={() => setMobileMenuOpen(false)} className="block text-slate-300 hover:text-violet-300">
+              <span className="text-violet-400">01.</span> About
+            </a>
+            <a href="#experience" onClick={() => setMobileMenuOpen(false)} className="block text-slate-300 hover:text-violet-300">
+              <span className="text-violet-400">02.</span> Experience
+            </a>
+            <a href="#portfolio" onClick={() => setMobileMenuOpen(false)} className="block text-slate-300 hover:text-violet-300">
+              <span className="text-violet-400">03.</span> Projects
+            </a>
+            <a href="#contact" onClick={() => setMobileMenuOpen(false)} className="block text-slate-300 hover:text-violet-300">
+              <span className="text-violet-400">04.</span> Contact
+            </a>
+            <button
+              type="button"
+              onClick={handleDownloadResume}
+              disabled={isDownloading}
+              className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-violet-400/50 bg-violet-500/15 text-violet-200 hover:bg-violet-500/25 transition cursor-pointer disabled:opacity-70"
+            >
+              {isDownloading ? <Loader2 size={15} className="animate-spin" /> : <Download size={15} />}
+              {isDownloading ? "Downloading..." : "Download CV"}
+            </button>
+          </div>
+        )}
       </header>
 
-      {/* Main Content Container */}
       <main className="w-full max-w-[1600px] mx-auto px-6 sm:px-12 lg:px-20 pt-14 pb-28 space-y-44 relative z-10">
         {/* 01. HERO SECTION */}
-        <section
-          id="about"
-          className="min-h-[calc(100vh-8rem)] flex items-center"
-        >
+        <section id="about" className="min-h-[calc(100vh-8rem)] flex items-center">
           <div className="w-full grid lg:grid-cols-12 gap-14 xl:gap-20 items-center">
-            {/* Left Column (7 cols) */}
             <div className="lg:col-span-7 space-y-7">
               <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-violet-500/10 border border-violet-400/25 text-violet-300 text-xs font-mono">
                 <span className="w-2 h-2 rounded-full bg-violet-400 animate-pulse" />
                 SOFTWARE ENGINEER • PUNE, INDIA
               </div>
 
-              {/* Compact Name + Single-Line Role Headline */}
               <div className="space-y-2.5">
                 <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight bg-gradient-to-r from-white via-slate-100 to-slate-300 bg-clip-text text-transparent">
                   {PORTFOLIO_DATA.name}
@@ -903,7 +654,6 @@ export default function PortfolioPage() {
                 {currentRole.tagline}
               </p>
 
-              {/* Role Filter Switcher */}
               <div className="space-y-2.5">
                 <p className="text-xs font-mono uppercase tracking-[0.2em] text-slate-400 flex items-center gap-2">
                   <Sparkles size={14} className="text-violet-400" />
@@ -912,6 +662,7 @@ export default function PortfolioPage() {
                 <div className="inline-flex flex-wrap gap-2.5 p-2 rounded-2xl bg-white/[0.03] border border-white/10 backdrop-blur-md">
                   {(Object.keys(ROLE_CONFIGS) as RoleKey[]).map((key) => (
                     <button
+                      type="button"
                       key={key}
                       onClick={() => {
                         setSelectedRole(key);
@@ -929,15 +680,16 @@ export default function PortfolioPage() {
                 </div>
               </div>
 
-              {/* Action Buttons */}
               <div className="flex flex-wrap gap-4 pt-1">
-                <a
-                  href={PORTFOLIO_DATA.socials.resume}
-                  download="Shweta_Patil_Resume.pdf"
-                  className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl bg-gradient-to-r from-indigo-500 via-violet-500 to-purple-500 hover:from-indigo-400 hover:via-violet-400 hover:to-purple-400 text-white font-semibold text-sm shadow-[0_0_30px_rgba(139,92,246,0.4)] transition-all duration-300 hover:-translate-y-0.5"
+                <button
+                  type="button"
+                  onClick={handleDownloadResume}
+                  disabled={isDownloading}
+                  className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl bg-gradient-to-r from-indigo-500 via-violet-500 to-purple-500 hover:from-indigo-400 hover:via-violet-400 hover:to-purple-400 text-white font-semibold text-sm shadow-[0_0_30px_rgba(139,92,246,0.4)] transition-all duration-300 hover:-translate-y-0.5 cursor-pointer disabled:opacity-75 disabled:hover:translate-y-0"
                 >
-                  <FileText size={17} /> Download CV
-                </a>
+                  {isDownloading ? <Loader2 size={17} className="animate-spin" /> : <FileText size={17} />}
+                  {isDownloading ? "Preparing PDF..." : "Download CV"}
+                </button>
                 <a
                   href={PORTFOLIO_DATA.socials.github}
                   target="_blank"
@@ -952,8 +704,7 @@ export default function PortfolioPage() {
                   rel="noreferrer"
                   className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/15 text-sm font-medium transition backdrop-blur-md"
                 >
-                  <LinkedinIcon size={17} className="text-violet-300" />{" "}
-                  LinkedIn
+                  <LinkedinIcon size={17} className="text-violet-300" /> LinkedIn
                 </a>
                 <a
                   href={PORTFOLIO_DATA.socials.leetcode}
@@ -965,7 +716,6 @@ export default function PortfolioPage() {
                 </a>
               </div>
 
-              {/* Glass Terminal Profile Card */}
               <div className="max-w-2xl rounded-2xl bg-[#0d0c18]/85 backdrop-blur-xl border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.5)] overflow-hidden font-mono text-xs sm:text-sm">
                 <div className="flex items-center justify-between px-5 py-3.5 bg-white/[0.03] border-b border-white/[0.06]">
                   <div className="flex items-center gap-2">
@@ -974,8 +724,7 @@ export default function PortfolioPage() {
                     <span className="w-3 h-3 rounded-full bg-emerald-500/80" />
                   </div>
                   <span className="text-slate-400 flex items-center gap-1.5 text-xs">
-                    <Terminal size={14} className="text-violet-400" />{" "}
-                    engineer_profile.sh
+                    <Terminal size={14} className="text-violet-400" /> engineer_profile.sh
                   </span>
                 </div>
                 <div className="p-6 space-y-2.5 text-slate-300 leading-relaxed">
@@ -983,12 +732,10 @@ export default function PortfolioPage() {
                     $ ./engineer_profile --role=&quot;{currentRole.label}&quot;
                   </p>
                   <p>
-                    <span className="text-purple-400">languages:</span>{" "}
-                    {currentRole.terminalLangs}
+                    <span className="text-purple-400">languages:</span> {currentRole.terminalLangs}
                   </p>
                   <p>
-                    <span className="text-purple-400">focus:</span>{" "}
-                    {currentRole.terminalFocus}
+                    <span className="text-purple-400">focus:</span> {currentRole.terminalFocus}
                   </p>
                   <p className="text-emerald-400">
                     [OK] Systems optimized and ready to deploy.
@@ -997,29 +744,23 @@ export default function PortfolioPage() {
               </div>
             </div>
 
-            {/* Right Column (5 cols): Clean Natural Portrait + Animated Rings + Tech Performance */}
             <div className="lg:col-span-5 flex flex-col items-center lg:items-end space-y-12">
               <div className="w-full max-w-md flex flex-col items-center space-y-12">
                 <div className="relative w-80 h-80 flex items-center justify-center group">
-                  {/* Soft Purple Aurora Halo */}
                   <div className="absolute inset-4 rounded-full bg-gradient-to-tr from-violet-600/30 via-purple-500/20 to-indigo-500/25 blur-2xl animate-pulse-glow" />
 
-                  {/* Outer Rotating Orbital Ring */}
                   <div className="absolute inset-0 rounded-full border border-dashed border-violet-400/40 animate-hud-cw">
                     <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-violet-400 shadow-[0_0_15px_#a78bfa]" />
                     <span className="absolute bottom-5 left-7 w-2.5 h-2.5 rounded-full bg-purple-400 shadow-[0_0_14px_#c084fc]" />
                     <span className="absolute top-1/2 -right-1.5 -translate-y-1/2 w-2 h-2 rounded-full bg-indigo-400 shadow-[0_0_12px_#818cf8]" />
                   </div>
 
-                  {/* Counter-Rotating Purple Precision Arc */}
                   <div className="absolute inset-4 rounded-full border-2 border-transparent border-t-violet-400/80 border-b-purple-400/80 animate-hud-ccw" />
 
-                  {/* Inner Radar Sweep */}
                   <div className="absolute inset-8 rounded-full border border-violet-300/15 animate-radar">
                     <span className="absolute top-0 left-1/2 -translate-x-1/2 w-10 h-[2px] bg-gradient-to-r from-transparent via-violet-300 to-transparent" />
                   </div>
 
-                  {/* Clean Natural-Color Portrait (No Color Tint Overlay) */}
                   <div className="relative w-56 h-56 rounded-full p-1.5 bg-gradient-to-tr from-violet-500 via-purple-500 to-indigo-500 shadow-[0_0_55px_rgba(139,92,246,0.3)]">
                     <div className="relative w-full h-full rounded-full overflow-hidden bg-[#141326] flex items-center justify-center">
                       {!imgError ? (
@@ -1037,26 +778,20 @@ export default function PortfolioPage() {
                     </div>
                   </div>
 
-                  {/* Floating Purple Pill */}
                   <div className="animate-float-delayed absolute -bottom-3 px-4 py-1.5 rounded-full bg-[#131026]/95 backdrop-blur-md border border-violet-400/40 font-mono text-xs text-violet-200 shadow-xl">
                     {currentRole.badgeTag}
                   </div>
                 </div>
 
-                {/* Tech Performance & Benchmarks Card */}
-                {/* Tech Performance & Benchmarks Card (Wide Horizontal Rectangle) */}
                 <div className="w-full lg:w-[540px] rounded-2xl bg-white/[0.03] backdrop-blur-xl border border-white/10 px-6 py-5 space-y-4 shadow-2xl">
                   <div className="flex items-center justify-between border-b border-white/[0.07] pb-3">
                     <span className="font-mono text-xs uppercase tracking-[0.2em] text-violet-300 flex items-center gap-2">
                       <Gauge size={15} className="text-violet-400" />
                       Tech Performance
                     </span>
-                    <span className="font-mono text-xs text-slate-400">
-                      {currentRole.label}
-                    </span>
+                    <span className="font-mono text-xs text-slate-400">{currentRole.label}</span>
                   </div>
 
-                  {/* 4 Wide Rectangular Cards in a 2x2 Grid with Equal Bottom Alignment */}
                   <div className="grid grid-cols-2 gap-3.5">
                     {currentRole.benchmarks.map((item, idx) => (
                       <div
@@ -1064,15 +799,9 @@ export default function PortfolioPage() {
                         className="flex flex-col justify-between p-4 rounded-xl bg-[#0b0a16]/85 border border-white/[0.07] hover:border-violet-400/45 transition min-h-[118px]"
                       >
                         <div className="space-y-1">
-                          <div className="font-mono text-lg font-extrabold text-white leading-tight">
-                            {item.metric}
-                          </div>
-                          <div className="text-xs font-semibold text-slate-200 leading-snug">
-                            {item.label}
-                          </div>
-                          <div className="text-[11px] font-mono text-slate-400 leading-snug">
-                            {item.sub}
-                          </div>
+                          <div className="font-mono text-lg font-extrabold text-white leading-tight">{item.metric}</div>
+                          <div className="text-xs font-semibold text-slate-200 leading-snug">{item.label}</div>
+                          <div className="text-[11px] font-mono text-slate-400 leading-snug">{item.sub}</div>
                         </div>
 
                         <div className="w-full h-1 rounded-full bg-white/10 overflow-hidden mt-3">
@@ -1090,8 +819,7 @@ export default function PortfolioPage() {
           </div>
         </section>
 
-        {/* 02. EXPERIENCE & EDUCATION SECTION (Equal Screen Alignment & Same Bottom Ending Line) */}
-        {/* 02. EXPERIENCE, TECH STACK & EDUCATION (3 Cards in a Single Row with Equal Bottom Line) */}
+        {/* 02. EXPERIENCE, TECH STACK & EDUCATION */}
         <section id="experience" className="w-full space-y-12">
           <div className="text-center max-w-3xl mx-auto space-y-3">
             <p className="font-mono text-xs uppercase tracking-[0.25em] text-violet-400">
@@ -1101,14 +829,11 @@ export default function PortfolioPage() {
               Experience, Skills &amp; Education
             </h2>
             <p className="text-sm sm:text-base text-slate-400">
-              Production engineering experience in financial trading systems,
-              core technical stack, and computer engineering background.
+              Production engineering experience in financial trading systems, core technical stack, and computer engineering background.
             </p>
           </div>
 
-          {/* 3-Column Single Row with items-stretch so all 3 cards share the exact same bottom ending line */}
           <div className="w-full grid lg:grid-cols-12 gap-7 items-stretch">
-            {/* CARD 1 (5 cols): Work Experience */}
             <div className="lg:col-span-5 p-7 sm:p-8 rounded-3xl bg-white/[0.03] backdrop-blur-md border border-white/10 shadow-xl flex flex-col justify-between space-y-6">
               <div className="space-y-5">
                 <div className="space-y-2.5">
@@ -1120,7 +845,6 @@ export default function PortfolioPage() {
                       {PORTFOLIO_DATA.experience[0].period}
                     </span>
                   </div>
-
                   <h3 className="text-xl font-bold text-white leading-snug">
                     {PORTFOLIO_DATA.experience[0].role}{" "}
                     <span className="text-violet-400 block sm:inline">
@@ -1151,16 +875,13 @@ export default function PortfolioPage() {
               </div>
             </div>
 
-            {/* CARD 2 (4 cols): Tech Stack & Core Skills */}
             <div className="lg:col-span-4 p-7 sm:p-8 rounded-3xl bg-white/[0.03] backdrop-blur-md border border-white/10 shadow-xl flex flex-col justify-between space-y-6">
               <div className="space-y-5">
                 <div className="flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-2 text-xs font-mono text-violet-400">
                     <Code2 size={15} /> CORE TECH STACK
                   </span>
-                  <span className="font-mono text-[11px] text-slate-400">
-                    Systems &amp; Backend
-                  </span>
+                  <span className="font-mono text-[11px] text-slate-400">Systems &amp; Backend</span>
                 </div>
 
                 <h3 className="text-xl font-bold text-white leading-snug">
@@ -1169,47 +890,12 @@ export default function PortfolioPage() {
 
                 <div className="space-y-4">
                   {[
-                    {
-                      title: "C++ & Low-Latency Systems",
-                      items: [
-                        "Modern C++20",
-                        "STL",
-                        "Multithreading",
-                        "POSIX Sockets",
-                        "OpenSSL",
-                        "Linux / GDB",
-                      ],
-                    },
-                    {
-                      title: "Java, Python & Backend",
-                      items: [
-                        "Java",
-                        "Spring Boot",
-                        "QuickFIX/J (FIX 4.4)",
-                        "Python",
-                        "FastAPI / Flask",
-                        "REST APIs",
-                      ],
-                    },
-                    {
-                      title: "Databases & DevOps",
-                      items: [
-                        "PostgreSQL",
-                        "MySQL",
-                        "MongoDB",
-                        "Docker",
-                        "Git / GitHub",
-                        "Streamlit / Shell",
-                      ],
-                    },
+                    { title: "C++ & Low-Latency Systems", items: ["Modern C++20", "STL", "Multithreading", "POSIX Sockets", "OpenSSL", "Linux / GDB"] },
+                    { title: "Java, Python & Backend", items: ["Java", "Spring Boot", "QuickFIX/J (FIX 4.4)", "Python", "FastAPI / Flask", "REST APIs"] },
+                    { title: "Databases & DevOps", items: ["PostgreSQL", "MySQL", "MongoDB", "Docker", "Git / GitHub", "Streamlit / Shell"] },
                   ].map((group, idx) => (
-                    <div
-                      key={idx}
-                      className="p-3.5 rounded-2xl bg-[#070811]/85 border border-white/[0.07] space-y-2"
-                    >
-                      <p className="font-mono text-xs font-semibold text-violet-300">
-                        {group.title}
-                      </p>
+                    <div key={idx} className="p-3.5 rounded-2xl bg-[#070811]/85 border border-white/[0.07] space-y-2">
+                      <p className="font-mono text-xs font-semibold text-violet-300">{group.title}</p>
                       <div className="flex flex-wrap gap-1.5">
                         {group.items.map((skill) => (
                           <span
@@ -1231,7 +917,6 @@ export default function PortfolioPage() {
               </div>
             </div>
 
-            {/* CARD 3 (3 cols): Education */}
             <div className="lg:col-span-3 p-7 sm:p-8 rounded-3xl bg-white/[0.03] backdrop-blur-md border border-white/10 shadow-xl flex flex-col justify-between space-y-6">
               <div className="space-y-5">
                 <div className="inline-flex items-center gap-2 text-xs font-mono text-violet-400">
@@ -1240,19 +925,10 @@ export default function PortfolioPage() {
 
                 <div className="space-y-5">
                   {PORTFOLIO_DATA.education.map((edu, idx) => (
-                    <div
-                      key={idx}
-                      className="p-4 rounded-2xl bg-[#070811]/85 border border-white/[0.07] space-y-2"
-                    >
-                      <span className="block font-mono text-[11px] text-slate-400">
-                        {edu.period}
-                      </span>
-                      <h3 className="text-base font-bold text-white leading-snug">
-                        {edu.degree}
-                      </h3>
-                      <p className="text-xs text-slate-400 leading-relaxed">
-                        {edu.institution}
-                      </p>
+                    <div key={idx} className="p-4 rounded-2xl bg-[#070811]/85 border border-white/[0.07] space-y-2">
+                      <span className="block font-mono text-[11px] text-slate-400">{edu.period}</span>
+                      <h3 className="text-base font-bold text-white leading-snug">{edu.degree}</h3>
+                      <p className="text-xs text-slate-400 leading-relaxed">{edu.institution}</p>
                       <div className="pt-1">
                         <span className="inline-block px-3 py-1 rounded-lg bg-violet-500/15 border border-violet-400/25 font-mono text-xs font-semibold text-violet-200">
                           {edu.score}
@@ -1271,24 +947,19 @@ export default function PortfolioPage() {
           </div>
         </section>
 
-        {/* 03. CENTERED PORTFOLIO SHOWCASE (RESTORED EARLIER CARD STYLING) */}
+        {/* 03. PORTFOLIO SHOWCASE */}
         <section id="portfolio" className="space-y-12">
           <div className="text-center max-w-2xl mx-auto space-y-3">
-            <p className="font-mono text-xs uppercase tracking-[0.25em] text-violet-400">
-              03. Portfolio Showcase
-            </p>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-white">
-              Projects, Certifications &amp; Stack
-            </h2>
+            <p className="font-mono text-xs uppercase tracking-[0.25em] text-violet-400">03. Portfolio Showcase</p>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-white">Projects, Certifications &amp; Stack</h2>
             <p className="text-sm sm:text-base text-slate-400">
-              Explore my engineering builds, verified credentials, and core
-              technologies across each milestone.
+              Explore my engineering builds, verified credentials, and core technologies across each milestone.
             </p>
           </div>
 
-          {/* 3-Tab Switcher Bar */}
           <div className="grid grid-cols-3 gap-3 p-2 rounded-2xl bg-[#100f1c] border border-white/10 max-w-3xl mx-auto">
             <button
+              type="button"
               onClick={() => setShowcaseTab("projects")}
               className={`flex flex-col items-center justify-center gap-1.5 py-3.5 px-4 rounded-xl font-medium text-sm transition cursor-pointer ${
                 showcaseTab === "projects"
@@ -1301,6 +972,7 @@ export default function PortfolioPage() {
             </button>
 
             <button
+              type="button"
               onClick={() => setShowcaseTab("certificates")}
               className={`flex flex-col items-center justify-center gap-1.5 py-3.5 px-4 rounded-xl font-medium text-sm transition cursor-pointer ${
                 showcaseTab === "certificates"
@@ -1313,6 +985,7 @@ export default function PortfolioPage() {
             </button>
 
             <button
+              type="button"
               onClick={() => setShowcaseTab("stack")}
               className={`flex flex-col items-center justify-center gap-1.5 py-3.5 px-4 rounded-xl font-medium text-sm transition cursor-pointer ${
                 showcaseTab === "stack"
@@ -1325,7 +998,6 @@ export default function PortfolioPage() {
             </button>
           </div>
 
-          {/* TAB 1: PROJECTS GRID (Restored Earlier Design with Stars, Forks, Quick View, Code, Live) */}
           {showcaseTab === "projects" && (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
               {filteredProjects.map((project, idx) => (
@@ -1335,41 +1007,26 @@ export default function PortfolioPage() {
                 >
                   <div className="space-y-4">
                     <div className="flex items-center justify-between text-xs font-mono text-slate-400">
-                      <span className="uppercase tracking-wider text-violet-400">
-                        Featured
-                      </span>
+                      <span className="uppercase tracking-wider text-violet-400">Featured</span>
                       <div className="flex items-center gap-3">
-                        <span className="inline-flex items-center gap-1">
-                          <Star size={13} /> {project.stars}
-                        </span>
-                        <span className="inline-flex items-center gap-1">
-                          <GitFork size={13} /> {project.forks}
-                        </span>
+                        <span className="inline-flex items-center gap-1"><Star size={13} /> {project.stars}</span>
+                        <span className="inline-flex items-center gap-1"><GitFork size={13} /> {project.forks}</span>
                       </div>
                     </div>
-
-                    <h3 className="text-lg font-bold text-white">
-                      {project.title}
-                    </h3>
-                    <p className="text-sm text-slate-400 leading-relaxed">
-                      {project.summary}
-                    </p>
-
+                    <h3 className="text-lg font-bold text-white">{project.title}</h3>
+                    <p className="text-sm text-slate-400 leading-relaxed">{project.summary}</p>
                     <div className="flex flex-wrap gap-1.5">
                       {project.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-xs text-slate-300"
-                        >
+                        <span key={tag} className="px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-xs text-slate-300">
                           {tag}
                         </span>
                       ))}
                     </div>
                   </div>
 
-                  {/* Card Action Bar */}
                   <div className="flex items-center gap-2 pt-6 mt-6 border-t border-white/5 text-xs font-medium">
                     <button
+                      type="button"
                       onClick={() => setSelectedProject(project)}
                       className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-violet-600 hover:bg-violet-500 text-white transition cursor-pointer"
                     >
@@ -1397,7 +1054,6 @@ export default function PortfolioPage() {
             </div>
           )}
 
-          {/* TAB 2: CERTIFICATES GRID (Restored Earlier Design with Credential ID & Verified Badge) */}
           {showcaseTab === "certificates" && (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
               {PORTFOLIO_DATA.certificates.map((cert, idx) => (
@@ -1410,28 +1066,18 @@ export default function PortfolioPage() {
                       <div className="p-2.5 rounded-xl bg-violet-500/15 text-violet-300">
                         <Award size={22} />
                       </div>
-                      <span className="font-mono text-xs text-slate-400">
-                        {cert.date}
-                      </span>
+                      <span className="font-mono text-xs text-slate-400">{cert.date}</span>
                     </div>
-                    <h3 className="text-lg font-bold text-white leading-snug">
-                      {cert.title}
-                    </h3>
-                    <p className="text-sm text-violet-300 font-medium">
-                      {cert.issuer}
-                    </p>
+                    <h3 className="text-lg font-bold text-white leading-snug">{cert.title}</h3>
+                    <p className="text-sm text-violet-300 font-medium">{cert.issuer}</p>
                     <div className="flex flex-wrap gap-1.5 pt-1">
                       {cert.skills.map((skill) => (
-                        <span
-                          key={skill}
-                          className="px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-xs text-slate-300"
-                        >
+                        <span key={skill} className="px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-xs text-slate-300">
                           {skill}
                         </span>
                       ))}
                     </div>
                   </div>
-
                   <div className="pt-4 border-t border-white/10 flex items-center justify-between text-xs font-mono">
                     <span className="text-slate-400">{cert.credentialId}</span>
                     <span className="inline-flex items-center gap-1 text-emerald-400">
@@ -1443,17 +1089,11 @@ export default function PortfolioPage() {
             </div>
           )}
 
-          {/* TAB 3: TECH STACK GRID */}
           {showcaseTab === "stack" && (
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-7">
               {PORTFOLIO_DATA.techStack.map((category, idx) => (
-                <div
-                  key={idx}
-                  className="p-6 rounded-2xl bg-[#100f1c] border border-white/10 space-y-4"
-                >
-                  <h3 className="font-mono text-sm font-bold text-violet-300">
-                    {category.group}
-                  </h3>
+                <div key={idx} className="p-6 rounded-2xl bg-[#100f1c] border border-white/10 space-y-4">
+                  <h3 className="font-mono text-sm font-bold text-violet-300">{category.group}</h3>
                   <div className="flex flex-wrap gap-2">
                     {category.items.map((item) => (
                       <span
@@ -1470,20 +1110,16 @@ export default function PortfolioPage() {
           )}
         </section>
 
-        {/* 04. SPLIT CONTACT SECTION */}
+        {/* 04. CONTACT */}
         <section id="contact" className="pt-4">
           <div className="grid lg:grid-cols-12 gap-14 items-center">
             <div className="lg:col-span-6 space-y-7">
-              <p className="font-mono text-xs uppercase tracking-[0.25em] text-violet-400">
-                04 CONTACT
-              </p>
+              <p className="font-mono text-xs uppercase tracking-[0.25em] text-violet-400">04 CONTACT</p>
               <h2 className="text-4xl sm:text-5xl font-extrabold text-white tracking-tight">
                 Let’s build something
               </h2>
               <p className="text-slate-400 text-base leading-relaxed max-w-lg">
-                Open to C++, Java Backend, and Full-Stack Software Engineer
-                roles. Reach out directly via email or send a quick message
-                here.
+                Open to C++, Java Backend, and Full-Stack Software Engineer roles. Reach out directly via email or send a quick message here.
               </p>
 
               <div className="flex items-center gap-2.5 text-sm font-mono text-slate-400">
@@ -1499,14 +1135,19 @@ export default function PortfolioPage() {
                   <Mail size={17} />
                   {PORTFOLIO_DATA.email}
                 </a>
-                <a
-                  href={PORTFOLIO_DATA.socials.resume}
-                  download="Shweta_Patil_Resume.pdf"
-                  className="inline-flex items-center gap-2 px-6 py-4 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/15 text-slate-200 font-medium text-sm transition"
+                <button
+                  type="button"
+                  onClick={handleDownloadResume}
+                  disabled={isDownloading}
+                  className="inline-flex items-center gap-2 px-6 py-4 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/15 text-slate-200 font-medium text-sm transition cursor-pointer disabled:opacity-70"
                 >
-                  <Download size={17} className="text-violet-300" />
-                  Download CV
-                </a>
+                  {isDownloading ? (
+                    <Loader2 size={17} className="animate-spin text-violet-300" />
+                  ) : (
+                    <Download size={17} className="text-violet-300" />
+                  )}
+                  {isDownloading ? "Downloading..." : "Download CV"}
+                </button>
               </div>
 
               <div className="flex items-center gap-4 pt-2">
@@ -1551,31 +1192,22 @@ export default function PortfolioPage() {
               <div className="p-8 sm:p-11 rounded-3xl bg-gradient-to-br from-white/[0.06] to-white/[0.02] backdrop-blur-xl border border-white/10 shadow-2xl space-y-6">
                 <div className="flex items-start justify-between">
                   <div>
-                    <h3 className="text-2xl sm:text-3xl font-bold text-violet-300">
-                      Get in Touch
-                    </h3>
+                    <h3 className="text-2xl sm:text-3xl font-bold text-violet-300">Get in Touch</h3>
                     <p className="text-sm text-slate-400 mt-1.5">
-                      Have an opportunity or project to discuss? Send a message
-                      below.
+                      Have an opportunity or project to discuss? Send a message below.
                     </p>
                   </div>
                   <Share2 size={22} className="text-violet-400/70" />
                 </div>
 
-                <form
-                  action={`mailto:${PORTFOLIO_DATA.email}`}
-                  method="post"
-                  encType="text/plain"
-                  className="space-y-5"
-                >
+                <form onSubmit={handleContactSubmit} className="space-y-5">
                   <div className="relative">
-                    <User
-                      size={17}
-                      className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
-                    />
+                    <User size={17} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
                     <input
                       type="text"
                       name="name"
+                      value={contactForm.name}
+                      onChange={(e) => setContactForm((prev) => ({ ...prev, name: e.target.value }))}
                       placeholder="Your Name"
                       required
                       className="w-full pl-12 pr-4 py-4 rounded-xl bg-white/[0.04] border border-white/10 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-violet-400"
@@ -1583,13 +1215,12 @@ export default function PortfolioPage() {
                   </div>
 
                   <div className="relative">
-                    <Mail
-                      size={17}
-                      className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
-                    />
+                    <Mail size={17} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
                     <input
                       type="email"
                       name="email"
+                      value={contactForm.email}
+                      onChange={(e) => setContactForm((prev) => ({ ...prev, email: e.target.value }))}
                       placeholder="Your Email"
                       required
                       className="w-full pl-12 pr-4 py-4 rounded-xl bg-white/[0.04] border border-white/10 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-violet-400"
@@ -1597,13 +1228,12 @@ export default function PortfolioPage() {
                   </div>
 
                   <div className="relative">
-                    <MessageSquare
-                      size={17}
-                      className="absolute left-4 top-4 text-slate-400"
-                    />
+                    <MessageSquare size={17} className="absolute left-4 top-4 text-slate-400" />
                     <textarea
                       name="message"
                       rows={4}
+                      value={contactForm.message}
+                      onChange={(e) => setContactForm((prev) => ({ ...prev, message: e.target.value }))}
                       placeholder="Your Message"
                       required
                       className="w-full pl-12 pr-4 py-4 rounded-xl bg-white/[0.04] border border-white/10 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-violet-400"
@@ -1631,25 +1261,20 @@ export default function PortfolioPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-md p-4">
           <div className="max-w-lg w-full rounded-2xl bg-[#131222] border border-white/15 p-7 space-y-4 shadow-2xl">
             <div className="flex items-center justify-between">
-              <h3 className="text-xl font-bold text-white">
-                {selectedProject.title}
-              </h3>
+              <h3 className="text-xl font-bold text-white">{selectedProject.title}</h3>
               <button
+                type="button"
                 onClick={() => setSelectedProject(null)}
+                aria-label="Close modal"
                 className="p-1.5 rounded-lg hover:bg-white/10 text-slate-400 cursor-pointer"
               >
                 <X size={18} />
               </button>
             </div>
-            <p className="text-sm text-slate-300 leading-relaxed">
-              {selectedProject.details}
-            </p>
+            <p className="text-sm text-slate-300 leading-relaxed">{selectedProject.details}</p>
             <div className="flex flex-wrap gap-2">
               {selectedProject.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="px-2.5 py-1 rounded-md bg-violet-500/10 text-violet-300 font-mono text-xs"
-                >
+                <span key={tag} className="px-2.5 py-1 rounded-md bg-violet-500/10 text-violet-300 font-mono text-xs">
                   {tag}
                 </span>
               ))}
@@ -1673,6 +1298,33 @@ export default function PortfolioPage() {
               </a>
             </div>
           </div>
+        </div>
+      )}
+
+      {toast && (
+        <div
+          role="status"
+          aria-live="polite"
+          className={`fixed bottom-6 right-6 z-50 max-w-sm flex items-start gap-3 px-4 py-3.5 rounded-2xl border backdrop-blur-xl shadow-2xl text-sm ${
+            toast.type === "success"
+              ? "bg-[#111520]/95 border-emerald-400/35 text-emerald-200"
+              : "bg-[#1c1018]/95 border-rose-400/40 text-rose-200"
+          }`}
+        >
+          {toast.type === "success" ? (
+            <CheckCircle2 size={18} className="shrink-0 mt-0.5 text-emerald-400" />
+          ) : (
+            <AlertCircle size={18} className="shrink-0 mt-0.5 text-rose-400" />
+          )}
+          <span className="leading-snug">{toast.message}</span>
+          <button
+            type="button"
+            onClick={() => setToast(null)}
+            aria-label="Dismiss notification"
+            className="ml-1 text-slate-400 hover:text-white cursor-pointer"
+          >
+            <X size={15} />
+          </button>
         </div>
       )}
     </div>
