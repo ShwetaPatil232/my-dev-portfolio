@@ -562,15 +562,15 @@ export default function PortfolioPage() {
 
       {/* Full-Width Glass Header */}
       <header className="sticky top-0 z-40 backdrop-blur-xl bg-[#07070e]/80 border-b border-white/[0.06]">
-        <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-14 xl:px-20 h-16 sm:h-20 flex items-center justify-between gap-4">
+        <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-14 xl:px-20 h-16 md:h-20 flex items-center justify-between gap-3">
           <a
             href="#"
-            className="font-mono text-lg sm:text-xl font-bold tracking-tight whitespace-nowrap shrink-0 bg-gradient-to-r from-violet-300 via-white to-purple-300 bg-clip-text text-transparent"
+            className="font-mono text-base sm:text-lg lg:text-xl font-bold tracking-tight whitespace-nowrap shrink-0 bg-gradient-to-r from-violet-300 via-white to-purple-300 bg-clip-text text-transparent"
           >
             &lt;shweta.dev /&gt;
           </a>
 
-          <nav className="hidden lg:flex items-center gap-6 xl:gap-10 text-sm font-mono whitespace-nowrap">
+          <nav className="hidden md:flex items-center gap-4 lg:gap-7 xl:gap-10 text-xs lg:text-sm font-mono whitespace-nowrap">
             <a href="#about" className="text-slate-300 hover:text-violet-300 transition">
               <span className="text-violet-400">01.</span> About
             </a>
@@ -587,7 +587,7 @@ export default function PortfolioPage() {
               type="button"
               onClick={handleDownloadResume}
               disabled={isDownloading}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-violet-400/50 bg-violet-500/15 text-violet-200 hover:bg-violet-500/25 hover:border-violet-300 transition cursor-pointer disabled:opacity-70 whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 lg:gap-2 px-3.5 lg:px-5 py-2 lg:py-2.5 rounded-full border border-violet-400/50 bg-violet-500/15 text-violet-200 hover:bg-violet-500/25 hover:border-violet-300 transition cursor-pointer disabled:opacity-70 whitespace-nowrap"
             >
               {isDownloading ? <Loader2 size={14} className="animate-spin" /> : <Download size={14} />}
               {isDownloading ? "Downloading..." : "Download CV"}
@@ -598,14 +598,14 @@ export default function PortfolioPage() {
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label="Toggle navigation menu"
-            className="lg:hidden p-2 rounded-xl border border-white/10 bg-white/[0.04] text-slate-200 hover:text-violet-300 cursor-pointer shrink-0"
+            className="md:hidden p-2 rounded-xl border border-white/10 bg-white/[0.04] text-slate-200 hover:text-violet-300 cursor-pointer shrink-0"
           >
             {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
 
         {mobileMenuOpen && (
-          <div className="lg:hidden border-t border-white/[0.06] bg-[#0b0a16]/95 backdrop-blur-xl px-4 sm:px-8 py-5 space-y-4 font-mono text-sm">
+          <div className="md:hidden border-t border-white/[0.06] bg-[#0b0a16]/95 backdrop-blur-xl px-4 sm:px-6 py-5 space-y-4 font-mono text-sm">
             <a href="#about" onClick={() => setMobileMenuOpen(false)} className="block text-slate-300 hover:text-violet-300">
               <span className="text-violet-400">01.</span> About
             </a>
@@ -631,11 +631,11 @@ export default function PortfolioPage() {
         )}
       </header>
 
-      <main className="w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-14 xl:px-20 pt-8 sm:pt-14 pb-16 sm:pb-24 space-y-20 sm:space-y-28 lg:space-y-36 relative z-10">
+      <main className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-14 xl:px-20 pt-8 md:pt-12 pb-16 sm:pb-24 space-y-16 md:space-y-24 lg:space-y-32 relative z-10">
         {/* 01. HERO SECTION */}
-        <section id="about" className="min-h-0 lg:min-h-[calc(100vh-8rem)] flex items-center">
-          <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 xl:gap-16 items-center">
-            <div className="lg:col-span-7 min-w-0 space-y-6 sm:space-y-7">
+        <section id="about" className="min-h-0 md:min-h-[calc(100vh-8rem)] flex items-center">
+          <div className="w-full grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-6 lg:gap-12 xl:gap-16 items-center">
+            <div className="md:col-span-7 min-w-0 space-y-5 lg:space-y-7">
               <div className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-violet-500/10 border border-violet-400/25 text-violet-300 text-[11px] sm:text-xs font-mono">
                 <span className="w-2 h-2 rounded-full bg-violet-400 animate-pulse shrink-0" />
                 SOFTWARE ENGINEER • PUNE, INDIA
@@ -744,9 +744,9 @@ export default function PortfolioPage() {
               </div>
             </div>
 
-            <div className="lg:col-span-5 min-w-0 flex flex-col items-center lg:items-end">
-              <div className="w-full max-w-[540px] flex flex-col items-center space-y-10 sm:space-y-12">
-                <div className="relative w-64 h-64 sm:w-80 sm:h-80 flex items-center justify-center group">
+            <div className="md:col-span-5 min-w-0 flex flex-col items-center md:items-end">
+              <div className="w-full max-w-[440px] lg:max-w-[500px] xl:max-w-[540px] flex flex-col items-center space-y-8 lg:space-y-12">
+                <div className="relative w-60 h-60 md:w-64 md:h-64 lg:w-72 lg:h-72 xl:w-80 xl:h-80 flex items-center justify-center group">
                   <div className="absolute inset-4 rounded-full bg-gradient-to-tr from-violet-600/30 via-purple-500/20 to-indigo-500/25 blur-2xl animate-pulse-glow" />
 
                   <div className="absolute inset-0 rounded-full border border-dashed border-violet-400/40 animate-hud-cw">
@@ -761,7 +761,7 @@ export default function PortfolioPage() {
                     <span className="absolute top-0 left-1/2 -translate-x-1/2 w-10 h-[2px] bg-gradient-to-r from-transparent via-violet-300 to-transparent" />
                   </div>
 
-                  <div className="relative w-44 h-44 sm:w-56 sm:h-56 rounded-full p-1.5 bg-gradient-to-tr from-violet-500 via-purple-500 to-indigo-500 shadow-[0_0_55px_rgba(139,92,246,0.3)]">
+                  <div className="relative w-40 h-40 md:w-44 md:h-44 lg:w-52 lg:h-52 xl:w-56 xl:h-56 rounded-full p-1.5 bg-gradient-to-tr from-violet-500 via-purple-500 to-indigo-500 shadow-[0_0_55px_rgba(139,92,246,0.3)]">
                     <div className="relative w-full h-full rounded-full overflow-hidden bg-[#141326] flex items-center justify-center">
                       {!imgError ? (
                         <img
@@ -783,28 +783,28 @@ export default function PortfolioPage() {
                   </div>
                 </div>
 
-                <div className="w-full max-w-[540px] rounded-2xl bg-white/[0.03] backdrop-blur-xl border border-white/10 px-4 sm:px-6 py-4 sm:py-5 space-y-4 shadow-2xl">
-                  <div className="flex items-center justify-between gap-2 border-b border-white/[0.07] pb-3">
-                    <span className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.18em] sm:tracking-[0.2em] text-violet-300 flex items-center gap-2">
-                      <Gauge size={15} className="text-violet-400 shrink-0" />
+                <div className="w-full rounded-2xl bg-white/[0.03] backdrop-blur-xl border border-white/10 px-3.5 sm:px-5 xl:px-6 py-4 xl:py-5 space-y-3.5 shadow-2xl">
+                  <div className="flex items-center justify-between gap-2 border-b border-white/[0.07] pb-2.5">
+                    <span className="font-mono text-[10px] lg:text-xs uppercase tracking-[0.16em] text-violet-300 flex items-center gap-1.5">
+                      <Gauge size={14} className="text-violet-400 shrink-0" />
                       Tech Performance
                     </span>
-                    <span className="font-mono text-[11px] sm:text-xs text-slate-400 whitespace-nowrap">{currentRole.label}</span>
+                    <span className="font-mono text-[10px] lg:text-xs text-slate-400 whitespace-nowrap">{currentRole.label}</span>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5">
+                  <div className="grid grid-cols-2 gap-2.5 lg:gap-3">
                     {currentRole.benchmarks.map((item, idx) => (
                       <div
                         key={idx}
-                        className="min-w-0 flex flex-col justify-between p-3 sm:p-4 rounded-xl bg-[#0b0a16]/85 border border-white/[0.07] hover:border-violet-400/45 transition min-h-[108px] sm:min-h-[118px]"
+                        className="min-w-0 flex flex-col justify-between p-2.5 lg:p-3.5 xl:p-4 rounded-xl bg-[#0b0a16]/85 border border-white/[0.07] hover:border-violet-400/45 transition min-h-[100px] lg:min-h-[116px]"
                       >
                         <div className="space-y-1 min-w-0">
-                          <div className="font-mono text-base sm:text-lg font-extrabold text-white leading-tight break-words">{item.metric}</div>
-                          <div className="text-[11px] sm:text-xs font-semibold text-slate-200 leading-snug">{item.label}</div>
-                          <div className="text-[10px] sm:text-[11px] font-mono text-slate-400 leading-snug">{item.sub}</div>
+                          <div className="font-mono text-sm lg:text-base xl:text-lg font-extrabold text-white leading-tight break-words">{item.metric}</div>
+                          <div className="text-[10px] lg:text-xs font-semibold text-slate-200 leading-snug">{item.label}</div>
+                          <div className="text-[10px] font-mono text-slate-400 leading-snug">{item.sub}</div>
                         </div>
 
-                        <div className="w-full h-1 rounded-full bg-white/10 overflow-hidden mt-3">
+                        <div className="w-full h-1 rounded-full bg-white/10 overflow-hidden mt-2.5">
                           <div
                             className="h-full rounded-full bg-gradient-to-r from-violet-500 to-purple-400"
                             style={{ width: item.barWidth }}
@@ -833,8 +833,8 @@ export default function PortfolioPage() {
             </p>
           </div>
 
-          <div className="w-full grid grid-cols-1 md:grid-cols-2 xl:grid-cols-12 gap-5 sm:gap-7 items-stretch">
-            <div className="md:col-span-2 xl:col-span-5 min-w-0 p-5 sm:p-7 xl:p-8 rounded-3xl bg-white/[0.03] backdrop-blur-md border border-white/10 shadow-xl flex flex-col justify-between space-y-6">
+          <div className="w-full grid grid-cols-1 md:grid-cols-12 gap-4 lg:gap-6 xl:gap-7 items-stretch">
+            <div className="md:col-span-5 min-w-0 p-4 lg:p-6 xl:p-8 rounded-3xl bg-white/[0.03] backdrop-blur-md border border-white/10 shadow-xl flex flex-col justify-between space-y-5">
               <div className="space-y-5">
                 <div className="space-y-2.5">
                   <div className="flex items-center justify-between gap-2 flex-wrap">
@@ -875,7 +875,7 @@ export default function PortfolioPage() {
               </div>
             </div>
 
-            <div className="md:col-span-1 xl:col-span-4 min-w-0 p-5 sm:p-7 xl:p-8 rounded-3xl bg-white/[0.03] backdrop-blur-md border border-white/10 shadow-xl flex flex-col justify-between space-y-6">
+            <div className="md:col-span-4 min-w-0 p-4 lg:p-6 xl:p-8 rounded-3xl bg-white/[0.03] backdrop-blur-md border border-white/10 shadow-xl flex flex-col justify-between space-y-5">
               <div className="space-y-5">
                 <div className="flex items-center justify-between gap-2 flex-wrap">
                   <span className="inline-flex items-center gap-2 text-xs font-mono text-violet-400">
@@ -917,7 +917,7 @@ export default function PortfolioPage() {
               </div>
             </div>
 
-            <div className="md:col-span-1 xl:col-span-3 min-w-0 p-5 sm:p-7 xl:p-8 rounded-3xl bg-white/[0.03] backdrop-blur-md border border-white/10 shadow-xl flex flex-col justify-between space-y-6">
+            <div className="md:col-span-3 min-w-0 p-4 lg:p-6 xl:p-8 rounded-3xl bg-white/[0.03] backdrop-blur-md border border-white/10 shadow-xl flex flex-col justify-between space-y-5">
               <div className="space-y-5">
                 <div className="inline-flex items-center gap-2 text-xs font-mono text-violet-400">
                   <GraduationCap size={16} /> EDUCATION
@@ -999,11 +999,11 @@ export default function PortfolioPage() {
           </div>
 
           {showcaseTab === "projects" && (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 lg:gap-6 xl:gap-7">
               {filteredProjects.map((project, idx) => (
                 <div
                   key={idx}
-                  className="min-w-0 flex flex-col justify-between p-5 sm:p-6 rounded-2xl bg-gradient-to-b from-[#171528] to-[#0f0e1a] border border-white/10 hover:border-violet-500/40 transition shadow-xl"
+                  className="min-w-0 flex flex-col justify-between p-4 lg:p-5 xl:p-6 rounded-2xl bg-gradient-to-b from-[#171528] to-[#0f0e1a] border border-white/10 hover:border-violet-500/40 transition shadow-xl"
                 >
                   <div className="space-y-4">
                     <div className="flex items-center justify-between text-xs font-mono text-slate-400">
@@ -1055,11 +1055,11 @@ export default function PortfolioPage() {
           )}
 
           {showcaseTab === "certificates" && (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 lg:gap-6 xl:gap-7">
               {PORTFOLIO_DATA.certificates.map((cert, idx) => (
                 <div
                   key={idx}
-                  className="min-w-0 flex flex-col justify-between p-5 sm:p-6 rounded-2xl bg-gradient-to-b from-[#171528] to-[#0f0e1a] border border-white/10 hover:border-violet-400/40 transition shadow-xl space-y-5"
+                  className="min-w-0 flex flex-col justify-between p-4 lg:p-5 xl:p-6 rounded-2xl bg-gradient-to-b from-[#171528] to-[#0f0e1a] border border-white/10 hover:border-violet-400/40 transition shadow-xl space-y-5"
                 >
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
@@ -1090,9 +1090,9 @@ export default function PortfolioPage() {
           )}
 
           {showcaseTab === "stack" && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-7">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 lg:gap-6">
               {PORTFOLIO_DATA.techStack.map((category, idx) => (
-                <div key={idx} className="min-w-0 p-5 sm:p-6 rounded-2xl bg-[#100f1c] border border-white/10 space-y-4">
+                <div key={idx} className="min-w-0 p-4 lg:p-5 xl:p-6 rounded-2xl bg-[#100f1c] border border-white/10 space-y-4">
                   <h3 className="font-mono text-sm font-bold text-violet-300">{category.group}</h3>
                   <div className="flex flex-wrap gap-2">
                     {category.items.map((item) => (
@@ -1112,8 +1112,8 @@ export default function PortfolioPage() {
 
         {/* 04. CONTACT */}
         <section id="contact" className="pt-4">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            <div className="lg:col-span-6 min-w-0 space-y-6 sm:space-y-7">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 xl:gap-14 items-center">
+            <div className="md:col-span-6 min-w-0 space-y-5 lg:space-y-7">
               <p className="font-mono text-xs uppercase tracking-[0.25em] text-violet-400">04 CONTACT</p>
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
                 Let’s build something
@@ -1188,8 +1188,8 @@ export default function PortfolioPage() {
               </div>
             </div>
 
-            <div className="lg:col-span-6 min-w-0">
-              <div className="p-5 sm:p-8 lg:p-10 rounded-3xl bg-gradient-to-br from-white/[0.06] to-white/[0.02] backdrop-blur-xl border border-white/10 shadow-2xl space-y-6">
+            <div className="md:col-span-6 min-w-0">
+              <div className="p-5 md:p-6 lg:p-9 xl:p-10 rounded-3xl bg-gradient-to-br from-white/[0.06] to-white/[0.02] backdrop-blur-xl border border-white/10 shadow-2xl space-y-5">
                 <div className="flex items-start justify-between">
                   <div>
                     <h3 className="text-2xl sm:text-3xl font-bold text-violet-300">Get in Touch</h3>
