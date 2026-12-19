@@ -20,7 +20,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark scroll-smooth">
-      <body className="bg-[#090812] text-slate-200 antialiased overflow-x-hidden">
+      <body className="bg-[#090812] text-slate-200 antialiased overflow-x-clip">
         {children}
       </body>
     </html>
